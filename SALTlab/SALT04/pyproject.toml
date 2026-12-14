@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salt04"
+version = "0.1.0"
+description = "N根线盘中法参数稳健性回测"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "saltcore",
+  "numpy>=2,<3",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+src = ["src", "tests"]

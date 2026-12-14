@@ -1,0 +1,10 @@
+/output/*
+!/output/fig/
+/CFFEX/*/*.csv
+/CZCE/*/*.csv
+/DCE/*/*.csv
+/SHFE/*/*.csv
+/CFFEX/*/output/
+/CZCE/*/output/
+/DCE/*/output/
+/SHFE/*/output/
