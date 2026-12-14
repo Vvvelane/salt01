@@ -349,7 +349,7 @@ Factorlab 直接使用 salt-data 已发布主连及其中的 contract 代码变�
   也走同一套逻辑。FCM001 的归一化收益记账里，滑点换算成 `slippage_ticks*tick_size/price` 的分数
   成本，和手续费一起计入 `cost_return`，不改动逐日 mark-to-market 用的价格路径。
 - 11 个品种里 9 个（CFFEX.IC、SHFE.AG/RB/RU、DCE.M/P/JM、CZCE.CF/SR）的滑点直接取自
-  `派生数据/文档/副本手续费&滑点 2410222 .et`——和这几个品种的手续费字段引用的是同一行，包括
+  `派生数据/文档/实战模拟（待整理）/副本手续费&滑点 2410222 .et`——和这几个品种的手续费字段引用的是同一行，包括
   SHFE.RB 那行原表代码错标成"RM"、按品名订正为RB的既有先例。SHFE.AU、SHFE.CU 该表没有对应行，
   借用同交易所、同属高流动性金属的白银(AG)真实滑点 2.4 做近似，在 `slippage_source` 里明确标注
   为借用而非实测。
