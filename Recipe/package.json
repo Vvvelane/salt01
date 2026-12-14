@@ -7,13 +7,18 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
+    "build:public": "tsc --noEmit && vite build --mode public",
+    "export:public": "../.venv/bin/python scripts/export_static.py",
+    "deploy:public": "npm run export:public && npm run build:public && npx wrangler deploy --config ../wrangler.jsonc",
     "check:ui": "node tests/check-ui.mjs"
   },
   "dependencies": {
+    "katex": "^0.18.7",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
+    "@types/katex": "^0.16.8",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.2",

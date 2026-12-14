@@ -1,3 +1,5 @@
+import { IdeaMechanism, summarySentence } from '../IdeaMechanism';
+import '../../research.css';
 import { useLanguage } from '../../i18n';
 import { SCOPE_LABEL, TYPE_LABEL, shortName } from '../../structure';
 import type { FactorCard, Registry } from '../../types';
@@ -83,8 +85,6 @@ export function NodeDetail({ node, registry, onSelect, onResults }: { onResults:
   const strategies = registry.factorlab[card.factor_id] ?? [];
   const family = registry.families.find((item) => item.family_id === card.family);
   const expression = family?.expressions.find((item) => item.expression_id === card.expression);
-  const empty = t('未填写');
-  const text = (value: string | null) => t(value) || empty;
   return (
     <div className="detail-inner">
       <span className="kicker">CARD · {card.family} / {card.expression} · {t('旧')} {card.legacy_family}</span>
@@ -100,16 +100,13 @@ export function NodeDetail({ node, registry, onSelect, onResults }: { onResults:
         <div><dt>{t('C 数据需求')}</dt><dd>{card.structure.data.join(' + ')}</dd></div>
         <div><dt>{t('两层可分')}</dt><dd>{card.structure.layer_separable ? 'true' : 'false'}</dd></div>
       </dl>
-      <section><h3>Idea Summary</h3><p>{text(card.idea_summary)}</p></section>
-      <section><h3>Mathematical Construction</h3><p className="text-block">{text(card.mathematical_construction)}</p></section>
-      <section><h3>Observable Data</h3><p className="text-block">{text(card.observable_data)}</p></section>
-      <section><h3>Temporal Structure</h3><p className="text-block">{text(card.temporal_structure)}</p></section>
+      <p className="idea-summary">{summarySentence(t(card.idea_summary))}</p>
+      <IdeaMechanism key={card.factor_id} card={card} strategies={strategies}/>
       <section>
         <h3>Relationships</h3>
         <div className="relation-row"><label>COMPETES WITH</label>{card.competes_with.length ? card.competes_with.map((item) => <button onClick={() => onSelect(item)} key={item}>{item}</button>) : <span>—</span>}</div>
         <div className="relation-row"><label>COMPOSED WITH</label>{card.composed_with.length ? card.composed_with.map((item) => <button onClick={() => onSelect(item)} key={item}>{item}</button>) : <span>—</span>}</div>
       </section>
-      <section><h3>Economic Failure Modes</h3><p className="text-block">{text(card.economic_failure_modes)}</p></section>
       {strategies.length > 0 && <section><h3>{t('Factorlab 注册')}</h3>{strategies.map((strategy) => (
         <div className="strategy-line" key={strategy.strategy_id}><b>{strategy.strategy_id}</b><span>{t(strategy.name)} · {strategy.frequency}</span><button className="strategy-link" onClick={() => onResults(strategy.strategy_id)}>{t("查看回测 ↗", "Open results ↗")}</button></div>
       ))}</section>}

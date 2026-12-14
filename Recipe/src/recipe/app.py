@@ -9,12 +9,16 @@ from saltcore.read import data_root
 
 from .database import router as database_router
 from .market import router as market_router
+from .parameters import router as parameters_router
 from .research import REGISTRY, catalog, read_json, replay, result
+from .salt03 import router as salt03_router
 
 STATIC_DIR = Path(__file__).resolve().parents[2] / "static/dist"
 app = FastAPI(title="SALT Research Terminal", version="0.2.0", docs_url="/api/docs")
 app.include_router(market_router)
 app.include_router(database_router)
+app.include_router(salt03_router)
+app.include_router(parameters_router)
 
 
 @app.get("/api/health")
@@ -69,4 +73,7 @@ def index() -> FileResponse:
     page = STATIC_DIR / "index.html"
     if not page.is_file():
         raise HTTPException(503, "Run npm run build to build the Recipe frontend")
-    return FileResponse(page)
+    # The HTML entry point names fingerprinted JS/CSS files. Do not cache the
+    # entry point itself, or an integrated browser can keep an older build and
+    # execute its stale API contract after a local rebuild.
+    return FileResponse(page, headers={"Cache-Control": "no-store"})

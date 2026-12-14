@@ -1,0 +1,72 @@
+:root {
+  color-scheme:light; --bg:#edf1f5; --surface:#fff; --surface-2:#f0f4f8; --line:#ccd6e0;
+  --muted:#526579; --text:#243548; --bright:#162b40; --accent:#2468aa; --cyan:#236a9c; --red:#bc3437;
+  --neon:#2d75b8; --neon-2:#205082; --nav-height:50px;
+  --display:Inter,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);
+}
+body {background:var(--bg);color:var(--text);}
+::selection {background:#cbe3ff;color:#122f4e;}
+.app-shell.recipe-terminal {background:var(--bg);color:var(--text);}
+.recipe-terminal :is(input[type=range],input[type=checkbox]) {accent-color:#3682c6;}
+.terminal-nav {height:var(--nav-height);display:flex;align-items:center;gap:12px;padding:0 16px 0 0;position:sticky;top:0;z-index:22;background:#273340;color:white;border-bottom:3px solid #5598d8;}
+.terminal-nav button {background:transparent;border:0;color:#e6edf5;font-size:13px;}
+.terminal-nav .terminal-brand {align-self:stretch;display:flex;align-items:center;padding:0 22px;background:#202b37;color:#fff;font-size:20px;letter-spacing:-.035em;font-weight:700;}
+.terminal-nav nav {height:100%;display:flex;align-items:stretch;gap:2px;}
+.terminal-nav nav button {padding:0 15px;white-space:nowrap;font-weight:600;}
+.terminal-nav nav button[aria-current=page] {background:#4588c9;color:#fff;}
+.terminal-nav nav button:hover {background:#384d62;}
+.terminal-nav nav button[aria-current=page]:hover {background:#397dbf;}
+.terminal-nav .open-symbols {margin-left:auto;display:flex;justify-content:space-between;align-items:center;gap:18px;min-width:170px;background:#f6f8fb;color:#495b70;border:1px solid #c8d3dd;border-radius:4px;padding:4px 8px;text-align:left;}
+.open-symbols kbd {font:10px var(--mono);color:#4e647b;background:#e9eff5;border:1px solid #d0d9e4;padding:1px 5px;border-radius:2px;}
+.terminal-nav .terminal-language {font-size:11px;padding:5px;}.terminal-language:last-child:nth-child(3) {margin-left:auto;}
+.tree-tabs {display:flex;align-items:center;gap:6px;background:#fff;padding:4px 18px;border-bottom:1px solid var(--line);}
+.tree-tabs button {background:transparent;border:0;color:var(--muted);font-size:12px;padding:5px 10px;}
+.tree-tabs button[aria-current=page] {color:#155f9e;background:#e8f2fc;border-radius:3px;font-weight:600;}
+.recipe-terminal.app-shell :is(.workspace,.idea-room,.factor-collection,.framework-intro,.ev-page,.ps-page) {color:var(--text);background:var(--bg);}
+.recipe-terminal.app-shell :is(.idea-room,.factor-collection) {background:radial-gradient(ellipse at 50% 55%,white,#edf2f7 76%);}
+.recipe-terminal.app-shell .factor-collection::after {content:none;}
+.recipe-terminal.app-shell :is(.room-title h1,.room-title h2,.intro-heading h1,.result-heading h1,.collection-title h1,.ps-heading h1,.ev-head h1) {color:var(--bright);}
+.recipe-terminal.app-shell :is(.ev-page,.ps-page) .kicker {color:#396788;}
+.recipe-terminal.app-shell :is(.room-collection-count,.room-mode,.room-gesture-hint,.room-framework,.room-preview footer,.room-preview p,.preview-heading>span:last-child,.collection-title p,.keeper-name,.keeper-switch-label,.pile-label,.deck-caption>span:last-child,.orbit-controls>small,.text-block,.subtle,.source-line,.replay-caption,.rule-grid small,.compact-metrics span,.result-heading small,.rule-grid p,.construction p,.intro-heading p,.intro-columns p,.result-heading p,.strategy-rules p,.layer-description p,.layer-pipeline p,.layer-pipeline small,.result-section>p,.framework-continue,.performance-legend,.performance-tools,.alert-body p,.research-alert>summary small,.ev-sub,.ev-small,.ev-note,.ev-field>span,.ev-field>label,.ps-step-count,.ps-cube-cn,.ps-slice-stepper>span,.ps-product-name,.ps-focus-note,.ps-chart-caption,.ps-focus-status span,.ps-method p) {color:var(--muted);}
+.recipe-terminal.app-shell :is(.deck-caption>button,.preview-body h2,.compact-metrics strong,.trade-costs b,.exit-counts b,.diagnostic-counts b,.framework-continue span,.ps-panel-title h2,.ps-axis-key b,.ps-inspector dd,.ps-slice-range dd) {color:var(--bright);}
+.recipe-terminal.app-shell :is(.panel,.result-section,.orbit-controls>button,.network-controls,.room-preview,.dialog-card-face,.dialog-toolbar,.alert-body,.research-alert>summary,.intro-columns article,.layer-description,.layer-pipeline>div,.strategy-rules article,.quiet-button,.curve-options,.curve-picker summary,.chart-actions button,.performance-tools button,.variant-select select,.table-scroll th,.trade-scroll th,.ev-filters,.ev-summary>div,.ev-nav,.ev-chip,.ev-page input,.ev-page select,.ev-page button,.ev-filters fieldset,.ps-metric-cube,.ps-explorer,.ps-stage,.ps-sidebar,.ps-field select,.ps-slice-view,.ps-slice-heading,.ps-slice-switch select,.ps-slice-stepper button,.ps-slice-actions button,.ps-view-controls button,.ps-point-tooltip,.ps-open-slice) {background:var(--surface);color:var(--text);border-color:var(--line);}
+.recipe-terminal.app-shell :is(.ev-page .ev-seg button.on,.ev-page .ev-nav-list button.active,.ev-table tbody tr.active,.ps-open-slice:hover,.curve-options label:hover,.layer-pipeline>div.active,.performance-tools button.active,.chart-actions button.active) {background:#dfedfc;color:#1a5d99;border-color:#9abde0;}
+.recipe-terminal.app-shell :is(.table-scroll th,.trade-scroll th,.ps-slice-toolbar,.ps-slice-heading,.dialog-toolbar,.tag-row span,.ps-point-id>span,.ev-page .ev-table thead) {background:var(--surface-2);color:#38516b;border-color:var(--line);}
+.recipe-terminal.app-shell :is(.table-scroll td,.trade-scroll td,.ev-nav-head,.ev-nav-foot,.ps-chart-bar,.ps-chart-caption,.ps-cube-footer,.ps-sidebar,.ps-focus-panel,.ps-inspector dl>div,.ps-method,.ps-axis-key,.result-section td,.compact-metrics,.ps-flat-stage) {color:var(--text);border-color:var(--line);}
+.recipe-terminal.app-shell .ev-summary {background:var(--line);}
+.recipe-terminal.app-shell .ev-page .ev-nav-list button {background:white;border-color:var(--line);color:var(--muted);}
+.recipe-terminal.app-shell .ev-page .ev-nav-list button:hover {background:#eff5fc;}
+.recipe-terminal.app-shell :is(.ps-metric-cube.is-active,.ps-metric-cube:hover) {background:#f4f8fd;border-color:#85a8ca;}
+.recipe-terminal.app-shell :is(.ps-cube-index,.ps-cube-footer>span:last-child,.ps-inspector .is-current dd) {color:color-mix(in srgb,var(--cube-color,var(--metric-color)) 43%,#132c41);}
+.recipe-terminal.app-shell :is(.chart-wrap,.performance-surface,.ps-flat-stage,.ev-chart) {background:#fff;border-color:var(--line);}
+.recipe-terminal.app-shell :is(.axis-label,.axis-caption,.annual-value,.chart-empty) {fill:#50667e;color:#50667e;}
+.recipe-terminal.app-shell :is(.grid-line,.ps-grid-line) {stroke:#c5d0de;opacity:1;}
+.recipe-terminal.app-shell :is(.ps-box-line,.axis-line) {stroke:#93a7bb;opacity:.9;}
+.recipe-terminal.app-shell :is(.ps-tick,.ps-axis-label,.ps-extreme text) {fill:#334f6a;stroke:#fff;}
+.recipe-terminal.app-shell .ps-selectable.is-selected,.recipe-terminal.app-shell .ps-selectable:hover {fill:#155994;}
+.recipe-terminal.app-shell .chart-wrap svg .up {stroke:#ce3339;}.recipe-terminal.app-shell .chart-wrap svg .up-fill {fill:#fff;stroke:#ce3339;}
+.recipe-terminal.app-shell .chart-wrap svg .down {stroke:#25813a;}.recipe-terminal.app-shell .chart-wrap svg .down-fill {fill:#25813a;}
+.recipe-terminal.app-shell .ev-page .ev-legend i.up {border-color:#ce3339;}.recipe-terminal.app-shell .ev-page .ev-legend i.down {border-color:#25813a;}
+.recipe-terminal.app-shell .volume-up {fill:#cf3d42;}.recipe-terminal.app-shell .volume-down {fill:#389146;}
+.recipe-terminal.app-shell :is(.ps-field,.ps-panel-eyebrow,.ps-point-tooltip>span) {color:var(--muted);}
+.recipe-terminal.app-shell :is(.ps-point-tooltip strong,.ps-focus-status b,.ps-panel-title button) {color:#29638e;}
+.recipe-terminal.app-shell .signal-formula {color:#275a8b;}
+.recipe-terminal.app-shell .error-banner,.recipe-terminal.app-shell .ps-error {background:#fff1ee;color:#98342c;}
+.recipe-terminal.app-shell .idea-dialog :is(.structure-grid>div,.axis-list>div,.detail-list button,.member-table button,.chip,.practice-state) {background:#f5f8fb;color:#3b546c;border-color:#ccd8e3;}
+.recipe-terminal.app-shell .idea-dialog :is(.detail-inner p,.detail-inner code,.structure-grid dd,.member-table button,.dialog-toolbar button,.detail-inner h3,.structure-grid dt) {color:#3f556c;}
+.recipe-terminal.app-shell :is(.chip.lit,.member-table button.lit,.practice-state.lit) {background:#e6f0fc!important;color:#205c92!important;border-color:#a0bedd!important;}
+.recipe-terminal.app-shell .idea-room .pile-label,.recipe-terminal.app-shell .idea-room .deck-caption .room-eyebrow {color:#3e5971;}
+.recipe-terminal.app-shell .orbit-factor-card {--bright:#23394f;background:linear-gradient(145deg,#f5f9fd,#e8f0f7 70%,#c8dced);border-color:#93b1cc;color:#285d89;box-shadow:0 10px 22px #23446725,inset 0 0 0 5px #f3f7fb,inset 0 0 0 6px #c6d6e4;}
+.recipe-terminal.app-shell .orbit-factor-card :is(small,span:not(.card-edition),strong,b) {color:#35526d;}
+.recipe-terminal.app-shell .chart-fullscreen {background:#fff!important;border-color:var(--line);}
+@media(max-width:740px) {
+  .terminal-nav {gap:3px;padding-right:4px;}.terminal-nav .terminal-brand {padding:0 10px;font-size:17px;}
+  .terminal-nav nav button {padding:0 8px;font-size:12px;}.terminal-nav .open-symbols {min-width:0;gap:4px;}
+  .open-symbols kbd {display:none;}
+}
+@media(max-width:460px) {
+  :root {--nav-height:43px;}.terminal-nav .terminal-brand {padding:0 7px;font-size:15px;}
+  .terminal-nav nav button {padding:0 5px;font-size:11px;}
+  .terminal-nav .open-symbols {font-size:10px;padding:4px;}.terminal-nav .terminal-language {font-size:10px;padding:3px;}
+}

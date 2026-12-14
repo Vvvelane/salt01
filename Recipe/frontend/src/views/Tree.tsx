@@ -9,6 +9,7 @@ import type { CardOrigin } from '../components/idea-room/Decks';
 import { Keeper } from '../components/idea-room/Keeper';
 import { NeuralGraph } from '../components/idea-room/NeuralGraph';
 import { IdeaDialog } from '../components/idea-room/IdeaDialog';
+import { InterferenceField } from '../components/InterferenceField';
 import { buildIdeaModel } from '../components/idea-room/model';
 import '../components/idea-room/idea-room.css';
 
@@ -35,7 +36,7 @@ export function Tree({ onResults }: { onResults: (strategy: string) => void }) {
     if (!element) return;
     const resize = () => element.style.setProperty('--room-height', `${Math.max(430, window.innerHeight - element.getBoundingClientRect().top)}px`);
     resize(); window.addEventListener('resize', resize);
-    const header = document.querySelector('.topbar');
+    const header = document.querySelector('.terminal-nav');
     const observer = new ResizeObserver(resize);
     if (header) observer.observe(header);
     return () => { window.removeEventListener('resize', resize); observer.disconnect(); };
@@ -73,7 +74,7 @@ export function Tree({ onResults }: { onResults: (strategy: string) => void }) {
   const modalNode = history.length ? model.byId.get(history[history.length - 1]) : null;
   const hoveredDeckIndex = model.decks.findIndex((deck) => deck.family.family_id === hover?.family?.family_id);
   return <section ref={roomRef} className={`idea-room${network ? ' mode-network' : ' mode-decks'}${activeFamily ? ' family-open' : ''}`} aria-label={t('因子研究空间', 'Factor research room')}>
-    <div className="room-atmosphere" aria-hidden="true"><div className="room-halo"/><div className="room-starfield"/><div className="room-floor"/><div className="room-floor-ring ring-outer"/><div className="room-floor-ring ring-inner"/></div>
+    <div className="room-atmosphere" aria-hidden="true"><InterferenceField active={!network && !modalNode}/><div className="room-halo"/><div className="room-starfield"/><div className="room-floor"/><div className="room-floor-ring ring-outer"/><div className="room-floor-ring ring-inner"/></div>
     <header className="room-header">
       <div className="room-title"><span className="room-eyebrow">NaCl <i /> THE RESEARCH COLLECTION</span><h1>{network ? t('因子星图', 'The constellation') : t('灵感藏馆', 'The idea archive')}</h1><span className="room-collection-count">{String(registry.cards.length).padStart(2, '0')} {t('张卡片', 'CARDS')} <i /> {String(model.decks.length).padStart(2, '0')} {t('个家族', 'FAMILIES')}</span></div>
     </header>
@@ -85,7 +86,7 @@ export function Tree({ onResults }: { onResults: (strategy: string) => void }) {
       <div className="preview-body"><div><h2>{hover.card ? shortName(hover.card, language) : hover.expression ? t(hover.expression.name) : t(hover.family?.name, hover.family?.name_en)}</h2><p>{hover.card ? t(hover.card.idea_summary) : hover.expression ? t(hover.expression.description) : t(hover.family?.core_mechanism)}</p></div><Sigil index={Math.max(0, hoveredDeckIndex)}/></div>
       <footer><span>{hover.family?.family_id}{hover.expression ? ` / ${hover.expression.expression_id}` : ''}</span><span aria-hidden="true">↗</span></footer>
     </aside>}
-    <footer className="room-footer"><span className="room-mode"><i /> {network ? '02 / CONSTELLATION' : '01 / ARCHIVE'}</span><span className="room-gesture-hint">{network ? t('拖动平移 · 滚动缩放 · 点击选卡', 'Drag to pan · Scroll to zoom · Click to open') : t('靠近卡堆展开 · 点击角色切换视图', 'Hover a deck to fan · Select the archivist to switch views')}</span><button className="room-framework" onClick={(e) => open('ROOT', originOf(e.currentTarget))}>{t('研究框架', 'Framework')} <span aria-hidden="true">↗</span></button></footer>
+    <footer className="room-footer"><span className="room-mode"><i /> {network ? '02 / CONSTELLATION' : '01 / ARCHIVE'}</span><span className="room-gesture-hint">{network ? t('拖动平移 · 滚动缩放 · 点击选卡', 'Drag to pan · Scroll to zoom · Click to open') : t('靠近卡堆展开 · 点击晶体切换视图', 'Hover a deck to fan · Select the crystal to switch views')}</span><button className="room-framework" onClick={(e) => open('ROOT', originOf(e.currentTarget))}>{t('研究框架', 'Framework')} <span aria-hidden="true">↗</span></button></footer>
     {modalNode && <IdeaDialog onResults={onResults} node={modalNode} registry={registry} model={model} origin={origin} canBack={history.length > 1} onBack={back} onSelect={navigate} onClose={() => { setHistory([]); setHoveredId(null); }}/>}
   </section>;
 }

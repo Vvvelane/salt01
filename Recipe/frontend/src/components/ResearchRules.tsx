@@ -24,11 +24,7 @@ export function SignalFormula({ strategy: s }: { strategy: Strategy }) {
   return <div className="signal-formula" dangerouslySetInnerHTML={{ __html: `<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">${formula}</math>` }}/>;
 }
 
-export function StrategyRules({ strategy: s }: { strategy: Strategy }) {
-  const { t } = useLanguage();
-  const basket = s.unit === 'return', opening = s.implementation === 'opening_range';
-  const k = Number(s.entry_threshold), b = Number(s.exit_threshold);
-  const holding = s.derived_holding_trading_days ? `${s.lookback_days} ${t('个交易日', 'trading days')}` : s.derived_holding_bars ? `${s.lookback_bars} bars` : s.max_holding_bars ? `${s.max_holding_bars} bars` : t('至时段边界', 'Until scope boundary');
+export function signalDescription(s: Strategy): [string, string] {
   const descriptions: Record<string, [string, string]> = {
     rolling_displacement: [`${s.lookback_bars} 个有效分钟观测的对数位移，以滞后 ${s.volatility_lookback} 观测波动率标准化；n 为回看观测数。`, `Log displacement over ${s.lookback_bars} valid minute observations, scaled by lagged ${s.volatility_lookback}-observation volatility; n is the lookback.`],
     trading_day_anchor: [`交易日首个有效 open 为锚点；至少 ${s.minimum_elapsed_bars} 个等效观测后入场。夜日跳空方差在校准期固定，进入日盘后加入尺度。`, `Anchor: first valid open of the trading date. At least ${s.minimum_elapsed_bars} effective observations before entry. Calibrated night/day gap variance enters the scale after the day session opens.`],
@@ -36,7 +32,15 @@ export function StrategyRules({ strategy: s }: { strategy: Strategy }) {
     opening_range: [`${s.session_name} session 前 ${s.opening_range_bars} 个有效 bar 固定 H / L；突破区间才产生方向。`, `Freeze H / L from the first ${s.opening_range_bars} valid bars of the ${s.session_name} session; a range breakout proposes direction.`],
     cross_sectional_momentum: [`${s.lookback_days} 日 close 动量 / ${s.volatility_lookback_days} 日波动率；10 品种降序排名，同分取平均名次，再映射到 g。`, `${s.lookback_days}-day close momentum / ${s.volatility_lookback_days}-day volatility. Descending ranks across 10 products; ties use average rank, then map to g.`],
   };
-  return <div className="strategy-rules"><div className="construction"><span className="kicker">SIGNAL CONSTRUCTION</span><SignalFormula strategy={s}/><p>{t(...(descriptions[s.implementation] ?? ['', '']))}</p></div><div className="rule-grid">
+  return descriptions[s.implementation] ?? ['', ''];
+}
+
+export function StrategyRules({ strategy: s }: { strategy: Strategy }) {
+  const { t } = useLanguage();
+  const basket = s.unit === 'return', opening = s.implementation === 'opening_range';
+  const k = Number(s.entry_threshold), b = Number(s.exit_threshold);
+  const holding = s.derived_holding_trading_days ? `${s.lookback_days} ${t('个交易日', 'trading days')}` : s.derived_holding_bars ? `${s.lookback_bars} bars` : s.max_holding_bars ? `${s.max_holding_bars} bars` : t('至时段边界', 'Until scope boundary');
+  return <div className="strategy-rules"><div className="construction"><span className="kicker">SIGNAL CONSTRUCTION</span><SignalFormula strategy={s}/><p>{t(...signalDescription(s))}</p></div><div className="rule-grid">
     <div><small>{t('入场逻辑', 'Entry')}</small><p>{basket ? t('|g| ≥ 0.6；各取 2 个多头 / 空头，同名次不任意打破。', '|g| ≥ 0.6; capacity 2 long / 2 short, without arbitrary tie breaking.') : `${t('空仓时', 'When flat')} |X| > ${k}; pos = sign(X).`}</p></div>
     <div><small>{t('出场逻辑', 'Exit')}</small><p>{basket ? t('多头 g < 0.2 / 空头 g > −0.2 才退出；先保留合格持仓，再补空位。', 'Long exits below 0.2; short exits above −0.2. Retain eligible members before filling empty slots.') : `${t('先检查', 'Check first')} X × pos < ${b}; ${holding}.`}</p></div>
     <div><small>{t('持仓与止损', 'Position & stops')}</small><p>{basket ? t('多头 +1、空头 −1，总敞口 2；腿内等权，分数权重，无整数手数 / 账户止损。', 'Long +1, short −1, gross 2; equal weights within each leg, fractional sizing, no account stop.') : opening ? t(`初始止损为开盘区间另一端；持仓方向 X 从峰值回撤阈值 ${s.drawdown_threshold}，形状与持仓路径耦合；每方向一次。`, `Initial stop at the opposite range boundary; held-direction X peak-to-current drawdown threshold ${s.drawdown_threshold}. Shape and position path are coupled; one entry per direction.`) : t('每品种固定一手，不加仓；无固定价格止损 / 止盈。信号、持有期限和时段规则控制退出。', 'One lot per product, no pyramiding or fixed price stop / take profit. Signal, holding horizon and session rules control exits.')}</p></div>

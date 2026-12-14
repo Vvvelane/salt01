@@ -1,3 +1,5 @@
+import { VaultCapsule } from '../components/VaultCapsule';
+import { InterferenceField } from '../components/InterferenceField';
 import {
   useCallback,
   useEffect,
@@ -148,7 +150,7 @@ function DatabaseOrbit({
         if (!pipe) return;
         const angle = current.angle + index / snapshot.domains.length * Math.PI * 2;
         const depth = Math.cos(angle);
-        const scale = 0.68 + (depth + 1) * 0.2;
+        const scale = 0.70 + (depth + 1) * 0.12;
         pipe.style.transform = `translate(-50%, -50%) translate(${Math.sin(angle) * radius}px, ${depth * lift}px) scale(${scale}) rotateY(${-Math.sin(angle) * 23}deg)`;
         pipe.style.zIndex = String(Math.round((depth + 1) * 100));
         pipe.style.opacity = '1';
@@ -203,6 +205,7 @@ function DatabaseOrbit({
         }}
         onPointerCancel={() => { state.current.drag = false; }}
       >
+        <InterferenceField active={running}/>
         <div className="db-orbit-ring"/>
         <div className="db-orbit-ring secondary"/>
         <div className="db-orbit-core">
@@ -217,18 +220,11 @@ function DatabaseOrbit({
             onClick={() => { if (!state.current.moved) onSelect(domain.id); }}
             aria-label={`${t(domain.name, domain.name_en)} · ${number(domain.file_count, language)} ${t('个文件', 'files')}`}
             style={{
-              '--fill': `${32 + (index * 17) % 53}%`,
-              '--liquid': domain.id === 'market' ? '#79be66' : ['#5f9c8f', '#6f8f9c', '#8a9a7c', '#62909a'][index % 4],
+              '--liquid': domain.id === 'market' ? '#e9ad7f' : ['#8db9d3', '#aebccc', '#c5a8a1', '#90afa8'][index % 4],
             } as CSSProperties}
           >
-            <span className="db-pipe-shell">
-              <i className="db-pipe-cap"/><i className="db-pipe-liquid"><i/><i/><i/></i><i className="db-pipe-glass"/>
-              <span className="db-pipe-index">{String(index + 1).padStart(2, '0')} · {domain.id.toUpperCase()}</span>
-              <b>{t(domain.name, domain.name_en)}</b>
-              <strong>{number(domain.file_count, language)}</strong>
-              <small>{domain.series_count != null ? `${number(domain.series_count, language)} ${t('条序列', 'series')}` : `${bytes(domain.size_bytes, language)} · SHA ${number(domain.hash_registered, language)}`}</small>
-              <em>{domain.id === 'market' ? t('已接入 · 解封', 'ONLINE · UNSEALED') : t('密封存储', 'CLASSIFIED · SEALED')}</em>
-            </span>
+            <VaultCapsule fill={32 + (index * 17) % 53} index={index}/>
+            <span className="capsule-label"><b>{t(domain.name, domain.name_en)}</b><strong>{number(domain.file_count, language)}</strong><small>{domain.id === 'market' ? t('已接入', 'CONNECTED') : t('密封', 'SEALED')}</small></span>
           </button>
         ))}
       </div>

@@ -6,7 +6,6 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 from fastapi import HTTPException
-
 from recipe.app import cards
 from recipe.database import (
     ObservationRequest,
@@ -138,6 +137,19 @@ class ResearchContracts(unittest.TestCase):
             )
             if identifier.startswith("FCM"):
                 self.assertIsNotNone(data["ranking"])
+                self.assertEqual(data["trade"]["action"], "open")
+                history = pd.DataFrame(data["ranking_history"])
+                self.assertEqual(history["trading_date"].nunique(), 12)
+                self.assertEqual(history["product_id"].nunique(), 10)
+                self.assertEqual(
+                    history["trading_date"].max(), data["trade"]["signal_date"]
+                )
+                final_rank = history[
+                    history["trading_date"].eq(data["trade"]["signal_date"])
+                    & history["product_id"].eq(data["trade"]["product_id"])
+                ].iloc[0]
+                self.assertEqual(final_rank["rank"], data["ranking"]["rank"])
+                self.assertNotEqual(final_rank["target_weight"], 0)
 
 
 class MarketHistory(unittest.TestCase):
@@ -201,8 +213,13 @@ class DatabaseArchive(unittest.TestCase):
         self.assertTrue(data["read_only"])
         self.assertEqual(data["source"], "salt-data")
         self.assertGreater(data["metrics"]["registered_files"], 0)
-        self.assertLessEqual(data["metrics"]["hash_registered"], data["metrics"]["hash_total"])
-        self.assertEqual(sum(domain["file_count"] for domain in data["domains"]), data["metrics"]["registered_files"])
+        self.assertLessEqual(
+            data["metrics"]["hash_registered"], data["metrics"]["hash_total"]
+        )
+        self.assertEqual(
+            sum(domain["file_count"] for domain in data["domains"]),
+            data["metrics"]["registered_files"],
+        )
         self.assertGreater(len(data["products"]), 0)
         self.assertIn(data["quality"]["status"], {"indexed", "not_assessed"})
 
@@ -211,13 +228,19 @@ class DatabaseArchive(unittest.TestCase):
         next_page = database_files("market", offset=20, limit=20, product_id="SHFE.AU")
         self.assertGreater(first["total"], 20)
         self.assertEqual(len(first["files"]), 20)
-        self.assertNotEqual(first["files"][0]["relative_path"], next_page["files"][0]["relative_path"])
-        self.assertTrue(all("/AU-" in f"/{item['relative_path']}" for item in first["files"]))
+        self.assertNotEqual(
+            first["files"][0]["relative_path"], next_page["files"][0]["relative_path"]
+        )
+        self.assertTrue(
+            all("/AU-" in f"/{item['relative_path']}" for item in first["files"])
+        )
         self.assertTrue(all(len(item["sha256"] or "") == 64 for item in first["files"]))
 
     def test_single_file_hash_check_reads_against_the_manifest(self):
         listed = database_files("product-configuration", offset=0, limit=1)
-        task = start_observation(ObservationRequest(relative_path=listed["files"][0]["relative_path"]))
+        task = start_observation(
+            ObservationRequest(relative_path=listed["files"][0]["relative_path"])
+        )
         for _ in range(100):
             task = database_observation(task["task_id"])
             if task["status"] != "running":
@@ -301,6 +324,9 @@ class ApiRouting(unittest.IsolatedAsyncioTestCase):
                 self.assertIsInstance(json.loads(body), dict)
         status, index = await self.request("/")
         self.assertEqual(status, 200)
+        from recipe.app import index as index_response
+
+        self.assertEqual(index_response().headers["cache-control"], "no-store")
         bundle = re.search(rb'src="(/assets/[^\"]+\.js)"', index).group(1).decode()
         status, script = await self.request(bundle)
         self.assertEqual(status, 200)

@@ -2,5 +2,6 @@
 .cache/
 node_modules/
 static/dist/
+static/worker/
 __pycache__/
 *.egg-info/

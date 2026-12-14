@@ -199,18 +199,33 @@ def _connect() -> duckdb.DuckDBPyConnection:
     return duckdb.connect(str(path), read_only=True)
 
 
-def market_products() -> list[dict[str, str]]:
-    """Products with published market bars, sourced from the salt-data Catalog."""
+def market_products(with_coverage: bool = False) -> list[dict]:
+    """Catalog products and, optionally, their published bar frequencies."""
     db = _connect()
     try:
         rows = db.execute(
             """SELECT exchange_id, product_id, product_code, product_name
                FROM v_products WHERE has_market ORDER BY exchange_id, product_code"""
         ).fetchall()
-        return [
-            {"exchange": row[0], "product_id": row[1], "code": row[2], "name": row[3]}
-            for row in rows
+        products = [
+            {"exchange": exchange, "product_id": pid, "code": code, "name": name}
+            for exchange, pid, code, name in rows
         ]
+        if with_coverage:
+            series = db.execute(
+                """SELECT product_id, dataset_key FROM v_dataset_availability
+                   WHERE dataset_key IN ('market.main.daily', 'market.main.1min',
+                                         'market.contract.daily', 'market.contract.1min')
+                     AND row_count > 0 ORDER BY dataset_key"""
+            ).fetchall()
+            available = set(series)
+            for item in products:
+                for kind in ("main", "contract"):
+                    item[f"{kind}_freqs"] = [
+                        freq for freq in ("daily", "1min")
+                        if (item["product_id"], f"market.{kind}.{freq}") in available
+                    ]
+        return products
     finally:
         db.close()
 

@@ -1,7 +1,8 @@
+import { SearchChoice } from '../components/ResearchControls';
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { useLanguage } from '../i18n';
-import type { ResearchCatalog, ResearchResults, Strategy } from '../types';
+import type { ResearchCatalog, ResearchResults } from '../types';
 import { FactorCollection } from '../components/FactorCollection';
 import { FactorIntro, minuteTime } from '../components/FactorIntro';
 import { ResearchAlert, StrategyRules } from '../components/ResearchRules';
@@ -56,8 +57,10 @@ export function ResultDetail({ result, catalog, onSelect, onBack, onIntro }: { r
   const dates = useMemo(() => result.total.points.map((p) => p.date), [result]);
   const toggle = (id: string) => { if (id === 'TOTAL') return; setMode('all'); setSelected((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]); };
   const s = result.strategy, m = result.metrics;
-  return <div className="result-detail"><header className="result-topline"><button className="quiet-button" onClick={onBack}>← {t('卡片库', 'Collection')}</button><ResearchAlert/><button className="quiet-button" onClick={onIntro}>▷ {t('模型与交易回放', 'Model & trade replay')}</button></header>
-    <header className="result-heading"><div><span className="kicker">{s.factor_id} / COMPLETED RUN</span><h1>{t(s.name)}</h1><small>{s.strategy_id} · {minuteTime(s.generated_at)} UTC</small></div><label className="variant-select"><small>{t('注册配置', 'Registered configuration')}</small><select value={s.strategy_id} onChange={(e) => onSelect(e.target.value)}>{catalog.strategies.filter((item) => item.ready).map((item) => <option key={item.strategy_id} value={item.strategy_id}>{item.factor_id} · {t(item.name)}</option>)}</select></label></header>
+  return <div className="result-detail"><header className="result-topline"><button className="quiet-button" onClick={onBack}>← {t('卡片库', 'Collection')}</button><ResearchAlert/><button className="quiet-button" onClick={onIntro}>▷ {t('交易框架', 'Trading framework')}</button></header>
+    <header className="result-heading"><div><span className="kicker">{s.factor_id} / COMPLETED RUN</span><h1>{t(s.name)}</h1><small>{s.strategy_id} · {minuteTime(s.generated_at)} UTC</small></div><div className="variant-select"><small>{t('注册配置', 'Registered configuration')}</small>
+      <SearchChoice label={t('注册配置', 'Registered configuration')} value={s.strategy_id} onChange={onSelect}
+        options={catalog.strategies.filter(item => item.ready).map(item => ({ value: item.strategy_id, label: `${item.factor_id} · ${t(item.name)}`, search: item.name }))}/></div></header>
     {s.config_changed && <p className="error-banner">{t('当前配置与该次运行不同。这里展示已完成回测保存的参数；更改配置不会重算此曲线。', 'Current configuration differs from this run. The displayed parameters come from its saved snapshot; configuration edits do not recompute these curves.')}</p>}
     <StrategyRules strategy={s}/>
     <section className="result-section performance-panel"><header><div><span className="kicker">{percent ? 'CUMULATIVE NET RETURN' : 'CUMULATIVE NET PNL'}</span><h2>{t('十年损益路径', 'Ten-year performance')}</h2></div><span className="subtle">{dates[0]} — {dates.at(-1)} · {percent ? t('标准化收益', 'Normalized return') : t('货币损益 · 独立一手汇总', 'Currency PnL · sum of independent one-lot runs')}</span></header>
@@ -75,11 +78,11 @@ export function ResultDetail({ result, catalog, onSelect, onBack, onIntro }: { r
   </div>;
 }
 
-export function Factors({ initialStrategy }: { initialStrategy?: string }) {
+export function Factors({ initialStrategy, showWelcome = false, onWelcomeSeen = () => {} }: { initialStrategy?: string; showWelcome?: boolean; onWelcomeSeen?: () => void }) {
   const { t } = useLanguage();
   const [catalog, setCatalog] = useState<ResearchCatalog>();
   const [strategyId, setStrategyId] = useState(initialStrategy ?? '');
-  const [intro, setIntro] = useState(Boolean(initialStrategy));
+  const [intro, setIntro] = useState(() => !initialStrategy && showWelcome);
   const [result, setResult] = useState<ResearchResults>();
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
@@ -90,13 +93,13 @@ export function Factors({ initialStrategy }: { initialStrategy?: string }) {
     api.results(strategyId, controller.signal).then(setResult).catch((e) => { if (!controller.signal.aborted) setError(String(e)); });
     return () => controller.abort();
   }, [strategyId, retry]);
-  const select = (id: string, explain: boolean) => { setStrategyId(id); setIntro(explain); window.scrollTo({ top: 0 }); };
+  const select = (id: string) => { setStrategyId(id); setIntro(false); window.scrollTo({ top: 0 }); };
+  const dismissIntro = () => { setIntro(false); onWelcomeSeen(); };
   const back = () => { setStrategyId(''); setIntro(false); setError(''); };
-  const strategy: Strategy | undefined = catalog?.strategies.find((s) => s.strategy_id === strategyId);
+  if (intro) return <FactorIntro onDismiss={dismissIntro}/>;
   if (error) return <div className="workspace"><div className="error-banner">{error}</div><button onClick={() => setRetry((r) => r + 1)}>{t('重试', 'Retry')}</button><button onClick={back}>{t('返回', 'Back')}</button></div>;
   if (!catalog) return <div className="room-loading">{t('读取已完成研究…', 'Loading completed research…')}</div>;
-  if (!strategyId) return <FactorCollection strategies={catalog.strategies} onSelect={(id) => select(id, true)}/>;
-  if (intro && strategy) return <FactorIntro key={strategyId} strategy={strategy} onEnter={() => { setIntro(false); window.scrollTo({ top: 0 }); }} onBack={back}/>;
+  if (!strategyId) return <FactorCollection strategies={catalog.strategies} onSelect={select} onFramework={() => setIntro(true)}/>;
   if (!result) return <div className="room-loading">{t('读取完整回测…', 'Loading full run…')}</div>;
-  return <ResultDetail key={strategyId} result={result} catalog={catalog} onSelect={(id) => select(id, false)} onBack={back} onIntro={() => { setIntro(true); window.scrollTo({ top: 0 }); }}/>;
+  return <ResultDetail key={strategyId} result={result} catalog={catalog} onSelect={select} onBack={back} onIntro={() => { setIntro(true); window.scrollTo({ top: 0 }); }}/>;
 }

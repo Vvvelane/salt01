@@ -1,4 +1,7 @@
-export type Product = { id: string; code: string; name: string };
+export type Product = { id: string; code: string; name: string; salt03?: boolean; salt04?: boolean; main_freqs?: ('daily' | '1min')[]; contract_freqs?: ('daily' | '1min')[] };
+export type ParameterMetric = 'sharpe' | 'annual_return' | 'max_drawdown';
+export type ParameterRow = { product: string; n: number } & Record<ParameterMetric, number | null>;
+export type ParameterResults = { source: string; products: Product[]; ns: number[]; rows: ParameterRow[] };
 export type Exchange = { id: string; name: string; products: Product[] };
 export type Universe = { phase: string; source: string; exchanges: Exchange[] };
 
@@ -114,6 +117,7 @@ export type DatabaseObservation = {
 
 export type Bar = {
   ts: string;
+  trading_day?: string | null;
   open: number | null;
   high: number | null;
   low: number | null;
@@ -132,6 +136,8 @@ export type BarsResponse = {
   rows: Bar[];
   row_count: number;
   returned: number;
+  first?: string | null;
+  last?: string | null;
   truncated: boolean;
   has_before: boolean;
   has_after: boolean;
@@ -217,4 +223,67 @@ export type ResearchResults = {
     exit_reasons?: Record<string, number>; incomplete_products?: string[] };
 };
 
-export type Replay = { trade: Trade | null; bars: Bar[]; ranking: Trade | null; sampled: boolean };
+export type Replay = { trade: Trade | null; bars: Bar[]; ranking: Trade | null; ranking_history?: Trade[]; sampled: boolean };
+
+export type EventProduct = { product_id: string; name_cn: string; created_at: string; events: number; folder: string };
+export type EventRow = {
+  event_id: string; product_id: string; trading_day: string; bar_start: string; price_point: string; contract: string;
+  direction: number; trigger_level: number; observed_price: number; event_h: number; gap_cross: boolean;
+  y: number | null; label_status: string | null; touch: string | null; ret: number | null;
+  label_start_bar: string | null; reference_price: number | null; t1_actual_bar: string | null;
+  sum_rolls: number; feature_rolls: number | null; label_rolls: number | null; roll_status: string;
+  nearest_roll_day: string | null; days_to_roll: number | null;
+};
+export type EventMarker = Pick<EventRow, 'event_id' | 'trading_day' | 'bar_start' | 'contract' | 'direction' |
+  'observed_price' | 'label_start_bar'>;
+export type EventSummary = {
+  events: number; label?: Record<string, number>; touch?: Record<string, number>;
+  direction?: Record<string, number>; by_year?: Record<string, number>;
+};
+export type EventsResponse = { rows: EventRow[]; total: number; summary: EventSummary };
+/** 详情图的一根 K 线：1min 或按观察周期合并（t / te 为首末分钟，n 为分钟数）。 */
+export type EventBar = {
+  i: number; t: string; te: string; n: number; d: string; k: string; seg: number; off: number | null;
+  o: number | null; h: number | null; l: number | null; c: number | null; ro: number; rh: number; rl: number; rc: number;
+  v: number; ss: boolean; dn: boolean; sp: number | null; sn: number | null; H: number | null; cy: number;
+};
+export type EventCycle = {
+  id: number; start_i: number | null; end_i: number | null; h: number; q_e: number; q_asof_day: string;
+  start_time: string; end_time: string | null; start_reason: string; end_reason: string; end_direction: number;
+  start_contract: string; p_base_raw: number; p_base: number | null; is_event_cycle: boolean;
+};
+export type EventRoll = {
+  i: number; effective_day: string; old: string; new: string; gap: number | null; ref_old: number | null;
+  ref_new: number | null; ref_bar: string | null; status: string; deferred_days: number;
+};
+export type EventRollOption = { effective_trading_day: string; old_contract: string; new_contract: string; roll_gap: number | null; status: string };
+export type EventDetail = {
+  event_id: string; product_id: string; name_cn: string; tf: string;
+  coordinate: { anchor_segment: number; anchor_contract: string };
+  window: { start_i: number; end_i: number; cycle_truncated: boolean };
+  checks: { sum_replay_consistent: boolean; replayed_from: string };
+  bars: EventBar[]; cycles: EventCycle[];
+  /** 日线视图的 15 分钟收盘点：所在日 K 线序号 i、在当日 1min 中的位置 f（0–1）、拼接 / 原始收盘价、所属合约；其他周期为空 */
+  close15: { i: number; f: number; c: number | null; rc: number; k: string }[];
+  internal: { i: number | null; direction: number; s_pos: number; s_neg: number; h: number }[];
+  plan: {
+    plan_id: string; trading_day: string; contract: string; asof_day: string; asof_i: number | null;
+    plan_asof: string; published_at: string; day_start_i: number; day_end_i: number;
+    upper: number; lower: number; h: number; anchor_up: number; anchor_down: number;
+    anchor_up_bar: string | null; anchor_down_bar: string | null;
+    s_pos: number; s_neg: number; close_asof: number; cycle_id: number;
+  };
+  trigger: {
+    i: number | null; rank: number; field: string; direction: number; level: number; observed: number;
+    price: number | null; anchor: number; anchor_i: number | null; anchor_time: string; h: number; gap_cross: boolean; time: string; contract: string;
+  };
+  label: {
+    status: string; rule: string; y: number | null; touch: string | null;
+    ret: number | null; start_i: number | null; start_rank: number | null;
+    start_time?: string | null; start_point: string | null; reference_price: number | null; trgt: number | null; trgt_asof_day: string | null;
+    upper: number | null; lower: number | null; vertical_i: number | null; vertical_day: string | null; vertical_rank: number | null;
+    t1_i: number | null; t1_rank: number | null; t1_point: string | null; t1_time: string | null;
+    t1_price: number | null; rolls: number | null;
+  };
+  rolls: EventRoll[];
+};

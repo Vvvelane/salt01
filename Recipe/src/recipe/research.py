@@ -291,8 +291,12 @@ def replay(identifier: str) -> dict:
     ledger = data["trades"]
     if not ledger:
         return {"trade": None, "bars": [], "ranking": None, "sampled": False}
-    trade = next(
-        (t for t in ledger if 1 <= float(t.get("bars_held") or 0) <= 90), ledger[0]
+    trade = (
+        next((t for t in ledger if t.get("action") == "open"), ledger[0])
+        if basket
+        else next(
+            (t for t in ledger if 1 <= float(t.get("bars_held") or 0) <= 90), ledger[0]
+        )
     )
     start = pd.Timestamp(
         trade["execution_time"] if basket else trade["entry_signal_time"]
@@ -301,7 +305,7 @@ def replay(identifier: str) -> dict:
     source = scan(
         contract=trade["contract"],
         freq="1min",
-        start=(start - pd.Timedelta(minutes=3)).to_pydatetime(),
+        start=(start - pd.Timedelta(minutes=35)).to_pydatetime(),
         end=(end + pd.Timedelta(minutes=2)).to_pydatetime(),
     ).one()
     frame = source.query("SELECT * FROM bars ORDER BY ts")
@@ -310,6 +314,7 @@ def replay(identifier: str) -> dict:
         # Preserve true timestamps and label sampling; do not interpolate bars.
         frame = frame.iloc[np.unique(np.linspace(0, len(frame) - 1, 240).astype(int))]
     ranking = None
+    ranking_history = []
     if basket:
         ranks = pd.read_csv(run_dir(data["strategy"]) / identifier / "rankings.csv")
         matched = ranks[
@@ -318,9 +323,18 @@ def replay(identifier: str) -> dict:
         ]
         if len(matched):
             ranking = records(matched)[0]
+        # A short, point-in-time cross-section, ending at the saved entry signal.
+        history = ranks[ranks["trading_date"].le(trade["signal_date"])]
+        dates = sorted(history["trading_date"].unique())[-12:]
+        ranking_history = records(
+            history[history["trading_date"].isin(dates)][
+                ["trading_date", "product_id", "score", "rank", "g", "target_weight"]
+            ]
+        )
     return {
         "trade": trade,
         "bars": records(frame),
         "ranking": ranking,
+        "ranking_history": ranking_history,
         "sampled": sampled,
     }

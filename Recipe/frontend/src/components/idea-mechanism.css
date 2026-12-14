@@ -1,0 +1,18 @@
+.idea-summary { color: #b7c8b3; line-height: 1.8; margin: 26px 0; font-size: 13px; }
+.idea-mechanism { margin: 30px 0; min-width: 0; }
+.mechanism-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.idea-mechanism .intro-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; }
+.idea-mechanism article { min-width: 0; }
+.idea-mechanism .ledger-replay > header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.idea-mechanism .ledger-replay > header button { font-size: 11px; padding: 5px 9px; }
+.registry-formula { color: #d0e4b6; font-size: 19px; padding: 18px 0; overflow-x: auto; }
+.registry-formula math { margin: 0; text-align: left; }
+.mechanism-inputs { display: grid; gap: 8px; border-top: 1px solid #284137; padding-top: 16px; margin-top: 22px; }
+.mechanism-inputs small { font: 8px ui-monospace, monospace; letter-spacing: .15em; color: #759c8b; }
+.mechanism-inputs b { color: #b2c4a9; font: 11px ui-monospace, monospace; margin-bottom: 8px; }
+.ledger-replay svg text { fill: #a6bca8; font: 10px ui-monospace, monospace; }
+.ledger-replay .fill-marker text { fill: #6ee8d6; font-size: 10px; }
+.ledger-replay .signal-marker text { fill: #c4d7a0; font-size: 9px; }
+.entry-timeline { display: flex; gap: 14px; flex-wrap: wrap; font-size: 10px; color: #89a591; margin: 8px 0 16px; }
+.entry-timeline b { display: block; font: 10px ui-monospace, monospace; margin-top: 5px; color: #c3d6b8; }
+@media(max-width: 800px) { .idea-mechanism .intro-columns { grid-template-columns: 1fr; } }

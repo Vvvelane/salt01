@@ -1,10 +1,11 @@
-import type { BarsResponse, Registry, Universe, ResearchCatalog, ResearchResults, Replay, DatabaseOverview, DatabaseFiles, DatabaseObservation } from './types';
+import type { BarsResponse, Registry, Universe, ResearchCatalog, ResearchResults, Replay, DatabaseOverview, DatabaseFiles, DatabaseObservation, EventProduct, EventMarker, EventsResponse, EventDetail, EventRollOption, ParameterResults } from './types';
 
-// Set only by the Cloudflare Pages build (see Recipe/README.md). Local dev and
-// the local `uvicorn` build both stay dynamic and hit /api as before.
-export const STATIC_MODE = import.meta.env?.VITE_STATIC === 'true';
+import type { Rules, Profile } from './market/model';
+import type { Salt03Catalog, Salt03Projection, Salt03Summary } from './salt03';
 
-export type Manifest = { commit: string; generated_at: string; strategies: string[] };
+// The public snapshot is an explicit Vite mode. Local dev and the local
+// FastAPI build always stay dynamic and use /api.
+export const STATIC_MODE = import.meta.env?.MODE === 'public';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init);
@@ -16,8 +17,17 @@ const get = <T>(path: string, signal?: AbortSignal) => request<T>(path, { signal
 const send = <T>(path: string, method: 'POST' | 'DELETE', body?: unknown) =>
   request<T>(path, body ? { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { method });
 export type BarQuery = { product: string; freq: '1min' | 'daily'; contract?: string; anchor?: string; before?: string; after?: string; limit?: number };
+const salt03Url = (endpoint: string, params: Record<string, string>) => {
+  const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value !== ''));
+  return `/api/salt03/${endpoint}?${query}`;
+};
 export const api = {
-  manifest: (signal?: AbortSignal) => get<Manifest>('/data/manifest.json', signal),
+  salt03Catalog: (signal?: AbortSignal) => get<Salt03Catalog>('/api/salt03/catalog', signal),
+  salt03Summary: (configuration: string, product: string, signal?: AbortSignal) =>
+    get<Salt03Summary>(salt03Url('summary', { configuration, product }), signal),
+  salt03Projection: (configuration: string, product: string, signal?: AbortSignal) =>
+    get<Salt03Projection>(salt03Url('projection', { configuration, product }), signal),
+  parameters: (signal?: AbortSignal) => get<ParameterResults>(STATIC_MODE ? '/data/salt04.json' : '/api/salt04', signal),
   databaseOverview: (signal?: AbortSignal) =>
     STATIC_MODE ? get<DatabaseOverview>('/data/database/overview.json', signal) : get<DatabaseOverview>('/api/database/overview', signal),
   databaseFiles: (domain: string, offset: number, signal?: AbortSignal) =>
@@ -25,7 +35,9 @@ export const api = {
   startDatabaseObservation: (relativePath: string) => send<DatabaseObservation>('/api/database/observations', 'POST', { relative_path: relativePath }),
   databaseObservation: (id: string, signal?: AbortSignal) => get<DatabaseObservation>(`/api/database/observations/${encodeURIComponent(id)}`, signal),
   cancelDatabaseObservation: (id: string) => send<DatabaseObservation>(`/api/database/observations/${encodeURIComponent(id)}`, 'DELETE'),
-  universe: () => get<Universe>('/api/universe'),
+  universe: (signal?: AbortSignal) => get<Universe>('/api/universe', signal),
+  marketRules: (product: string, signal?: AbortSignal) => get<Rules>('/api/market/rules?' + new URLSearchParams({product}), signal),
+  volumeProfile: (params: Record<string, string>, signal?: AbortSignal) => get<Profile>('/api/market/profile?' + new URLSearchParams(params), signal),
   cards: () => (STATIC_MODE ? get<Registry>('/data/cards.json') : get<Registry>('/api/cards')),
   research: () => (STATIC_MODE ? get<ResearchCatalog>('/data/research.json') : get<ResearchCatalog>('/api/research')),
   replay: (strategy: string, signal?: AbortSignal) =>
@@ -37,6 +49,12 @@ export const api = {
       ? get<ResearchResults>(`/data/results/${encodeURIComponent(strategy)}.json`, signal)
       : get<ResearchResults>(`/api/results?strategy=${encodeURIComponent(strategy)}`, signal),
   contracts: (product: string, signal?: AbortSignal) => get<{ contracts: { contract: string; start: string; end: string }[] }>(`/api/contracts?product=${encodeURIComponent(product)}`, signal),
+  eventProducts: (signal?: AbortSignal) => get<{ products: EventProduct[] }>('/api/events/products', signal),
+  events: (params: Record<string, string>, signal?: AbortSignal) => get<EventsResponse>(`/api/events?${new URLSearchParams(params)}`, signal),
+  eventMarkers: (product: string, signal?: AbortSignal) =>
+    get<{ rows: EventMarker[] }>('/api/events/markers?' + new URLSearchParams({ product }), signal),
+  eventDetail: (eventId: string, tf: string, signal?: AbortSignal) => get<EventDetail>(`/api/events/${encodeURIComponent(eventId)}?tf=${tf}`, signal),
+  eventRolls: (product: string, signal?: AbortSignal) => get<{ rolls: EventRollOption[] }>(`/api/events/rolls?product=${encodeURIComponent(product)}`, signal),
   bars: (params: BarQuery, signal?: AbortSignal) => {
     const query = new URLSearchParams();
     Object.entries(params).forEach(([key, value]) => { if (value) query.set(key, String(value)); });

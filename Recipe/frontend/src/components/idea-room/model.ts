@@ -14,13 +14,13 @@ export type IdeaNode = {
 export type IdeaLink = { source: string; target: string };
 export type IdeaDeck = { family: Family; cards: FactorCard[]; color: string; practiced: number };
 export type IdeaModel = { nodes: IdeaNode[]; links: IdeaLink[]; byId: Map<string, IdeaNode>; decks: IdeaDeck[] };
-export const FAMILY_COLORS = ['#d5f59a', '#83d7dd', '#b7abf3', '#88bedc', '#d1b987', '#d79bab', '#86cdb4', '#aaaee1', '#dcc8ac'];
+export const FAMILY_COLORS = ['#e9ad7f', '#91c5db', '#c9b4d5', '#94aecb', '#d5c18f', '#e4b5c6', '#9bc4b4', '#b1b9dc', '#ddcdb9'];
 
 /** One registry and one hierarchy feed both spatial presentations. */
 export function buildIdeaModel(registry: Registry): IdeaModel {
   const families = [...registry.families].sort((a, b) => a.order - b.order);
   const practiced = (card: FactorCard) => Boolean(registry.factorlab[card.factor_id]?.length);
-  const nodes: IdeaNode[] = [{ id: 'ROOT', kind: 'root', parent: null, color: '#d5f59a', total: registry.cards.length, practiced: registry.cards.filter(practiced).length }];
+  const nodes: IdeaNode[] = [{ id: 'ROOT', kind: 'root', parent: null, color: '#e9ad7f', total: registry.cards.length, practiced: registry.cards.filter(practiced).length }];
   const links: IdeaLink[] = [];
   const decks: IdeaDeck[] = [];
   const add = (node: IdeaNode) => { nodes.push(node); links.push({ source: node.parent!, target: node.id }); };
