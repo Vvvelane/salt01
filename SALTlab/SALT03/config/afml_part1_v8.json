@@ -1,0 +1,63 @@
+{
+  "_说明": "SALT03 固定约定（1_Signal v8.5）；可调参数（各档 k_E、k_G、k_L、T）写在各品种 pipeline.ipynb 第一格。含义见 config/README.md。",
+  "spec": {
+    "general": "0_General v5.3",
+    "signal": "1_Signal v8.5"
+  },
+  "market": {
+    "timezone": "Asia/Shanghai",
+    "delivery_local_time": "16:30",
+    "contract_map": {
+      "available_lag_trading_days": 0
+    }
+  },
+  "scale": {
+    "span": 20,
+    "min_periods": 20
+  },
+  "scope": {
+    "data_end": "2026-09-30",
+    "holdout_start": "2025-10-01",
+    "stats_years": 5,
+    "min_warmup_days": 60,
+    "products": [
+      "CZCE.AP",
+      "CZCE.CF",
+      "CZCE.CJ",
+      "CZCE.FG",
+      "CZCE.MA",
+      "CZCE.OI",
+      "CZCE.PF",
+      "CZCE.RM",
+      "CZCE.SA",
+      "CZCE.SF",
+      "CZCE.SM",
+      "CZCE.SR",
+      "CZCE.TA",
+      "CZCE.UR",
+      "DCE.A",
+      "DCE.B",
+      "DCE.CS",
+      "DCE.C",
+      "DCE.EB",
+      "DCE.EG",
+      "DCE.I",
+      "DCE.JD",
+      "DCE.JM",
+      "DCE.L",
+      "DCE.PG",
+      "DCE.PP",
+      "DCE.P",
+      "DCE.V",
+      "DCE.Y",
+      "INE.LU",
+      "INE.NR",
+      "SHFE.BU",
+      "SHFE.FU",
+      "SHFE.NI",
+      "SHFE.RU",
+      "SHFE.SP",
+      "SHFE.SS"
+    ]
+  }
+}

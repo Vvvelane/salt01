@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salt03"
+version = "0.3.0"
+description = "SALT03 Part1：ES0 / ES1 日收盘采样 → 首开盘 Gap → Triple Barrier → 按配置组装"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "saltcore",
+  "saltpan",
+  "numpy>=2,<3",
+  "pandas>=2.2",
+  "pyarrow>=26.0.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+src = ["src", "tests"]
