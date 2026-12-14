@@ -1,0 +1,70 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "SHFE.AD",
+ "exchange": "SHFE",
+ "code": "AD",
+ "name_cn": "铸造铝合金",
+ "history": {
+  "first_trading_day": "2025-06-10",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2025-06-10",
+  "suggested_start": null,
+  "start_note": "从未同时达到完整度与成交量门槛，暂不建议测试。"
+ },
+ "contract": {
+  "multiplier": 10.0,
+  "trading_unit": 10.0,
+  "measure_unit": "吨",
+  "quote_unit": "人民币元/吨",
+  "tick_size": 5.0,
+  "tick_value_yuan": 50.0,
+  "minimum_tick_description": "5人民币元/吨",
+  "delivery_method": "实物交割"
+ },
+ "margin": {
+  "contract": "AD2611",
+  "as_of": "2026-09-30",
+  "price": 23590.0,
+  "speculative_rate": 0.1,
+  "one_lot_margin_yuan": 23590.0,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "AD2611",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 0.0,
+  "fee_rate": 0.05,
+  "close_today_rate": null,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20250610_20270920",
+  "effective_from": "2025-06-10",
+  "effective_to": "2027-09-20",
+  "values": [
+   {
+    "session_id": "night",
+    "start_time": "21:00",
+    "end_time": "01:00",
+    "end_day_offset": 1
+   },
+   {
+    "session_id": "day_am",
+    "start_time": "09:00",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:30",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "上午9:00-11:30,下午13:30-15:00,下午21:00-次日1:00(夜盘)",
+   "日盘交易：9:00－11:30 ，1:30－3:00；夜盘交易：每周一至周五的21:00至次日1:00，法定节假日（不包含双休日）前第一个工作日的有色金属连续交易不再交易"
+  ]
+ }
+}

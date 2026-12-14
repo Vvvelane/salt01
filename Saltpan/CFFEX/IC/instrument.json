@@ -1,0 +1,64 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "CFFEX.IC",
+ "exchange": "CFFEX",
+ "code": "IC",
+ "name_cn": "中证500股指期货",
+ "history": {
+  "first_trading_day": "2015-04-16",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2015-04-16",
+  "suggested_start": "2015-04-16",
+  "start_note": "从开始有成交起就可用。起点以后有 4 段不达标，合计 286 个交易日，最长 2016-07-05～2017-01-23（137 天，其中完全缺失 0 天）。截止日前最近一个窗口达标（缺失率 0.0%，日成交量中位数 110,426 手）。"
+ },
+ "contract": {
+  "multiplier": 200.0,
+  "trading_unit": 1.0,
+  "measure_unit": "张",
+  "quote_unit": "指数点",
+  "tick_size": 0.2,
+  "tick_value_yuan": 40.0,
+  "minimum_tick_description": "0.2指数点",
+  "delivery_method": "现金交割"
+ },
+ "margin": {
+  "contract": "IC2612",
+  "as_of": "2026-09-30",
+  "price": 7310.2,
+  "speculative_rate": 0.12,
+  "one_lot_margin_yuan": 175444.8,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "IC2612",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 0.23,
+  "fee_rate": 0.23,
+  "close_today_rate": 1000.0,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20150416_20270319",
+  "effective_from": "2015-04-16",
+  "effective_to": "2027-03-19",
+  "values": [
+   {
+    "session_id": "day_am",
+    "start_time": "09:30",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:00",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "上午9:30-11:30,下午13:00-15:00",
+   "每周一至周五，9:30-11:30，13:00-15:00"
+  ]
+ }
+}

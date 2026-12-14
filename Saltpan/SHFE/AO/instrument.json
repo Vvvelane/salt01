@@ -1,0 +1,70 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "SHFE.AO",
+ "exchange": "SHFE",
+ "code": "AO",
+ "name_cn": "氧化铝",
+ "history": {
+  "first_trading_day": "2023-06-19",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2023-06-19",
+  "suggested_start": "2023-06-19",
+  "start_note": "从开始有成交起就可用。截止日前最近一个窗口达标（缺失率 0.0%，日成交量中位数 216,995 手）。可用历史较短（约 3.3 年）。"
+ },
+ "contract": {
+  "multiplier": 20.0,
+  "trading_unit": 20.0,
+  "measure_unit": "吨",
+  "quote_unit": "人民币元/吨",
+  "tick_size": 1.0,
+  "tick_value_yuan": 20.0,
+  "minimum_tick_description": "1人民币元/吨",
+  "delivery_method": "实物交割"
+ },
+ "margin": {
+  "contract": "AO2701",
+  "as_of": "2026-09-30",
+  "price": 2695.0,
+  "speculative_rate": 0.11,
+  "one_lot_margin_yuan": 5929.0,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "AO2701",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 0.0,
+  "fee_rate": 0.1,
+  "close_today_rate": null,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20230619_20270920",
+  "effective_from": "2023-06-19",
+  "effective_to": "2027-09-20",
+  "values": [
+   {
+    "session_id": "night",
+    "start_time": "21:00",
+    "end_time": "01:00",
+    "end_day_offset": 1
+   },
+   {
+    "session_id": "day_am",
+    "start_time": "09:00",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:30",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "上午9:00-11:30,下午13:30-15:00,下午21:00-次日1:00(夜盘)",
+   "日盘交易：9:00 ~ 11:30，1:30 ~ 3:00；夜盘交易：每周一至周五21:00-次日01:00。法定节假日前第一个工作日（不包含周六和周日）的连续交易时间段不进行交易"
+  ]
+ }
+}

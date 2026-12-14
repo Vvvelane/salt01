@@ -1,0 +1,677 @@
+{
+ "schema_version": "saltpan-universe-v2",
+ "updated_at": "2026-11-04",
+ "cutoff": "2026-09-30",
+ "status_values": [
+  "active",
+  "non active"
+ ],
+ "products": [
+  {
+   "product_id": "CFFEX.IC",
+   "name_cn": "中证500股指期货",
+   "folder": "CFFEX/IC",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CFFEX.IF",
+   "name_cn": "沪深300股指期货",
+   "folder": "CFFEX/IF",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CFFEX.IH",
+   "name_cn": "上证50股指期货",
+   "folder": "CFFEX/IH",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CFFEX.IM",
+   "name_cn": "中证1000股指期货",
+   "folder": "CFFEX/IM",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CFFEX.T",
+   "name_cn": "10年期国债期货",
+   "folder": "CFFEX/T",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CFFEX.TF",
+   "name_cn": "5年期国债期货",
+   "folder": "CFFEX/TF",
+   "status": "non active",
+   "reason": "与 TS 在 3M、6M、12M、3Y、5Y、10Y 均高度相关；Range 几乎相同，但 TS 的 6M Gap mean 更小，使用 TS 替代。"
+  },
+  {
+   "product_id": "CFFEX.TL",
+   "name_cn": "30年期国债期货",
+   "folder": "CFFEX/TL",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CFFEX.TS",
+   "name_cn": "2年期国债期货",
+   "folder": "CFFEX/TS",
+   "status": "non active",
+   "reason": "6M Range median 仅 6.245%、Range mean 6.738%，单位保证金对应的日内波动空间在当前品种池最低，评级为 low。"
+  },
+  {
+   "product_id": "CZCE.AP",
+   "name_cn": "苹果",
+   "folder": "CZCE/AP",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；Gap 较小、Range 中等，保留为低相关特色农产品。"
+  },
+  {
+   "product_id": "CZCE.CF",
+   "name_cn": "棉花",
+   "folder": "CZCE/CF",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 12.3%（频繁平台型，流动性 1 排第 56），一手保证金 7,029 元，建议起点 2013-11。"
+  },
+  {
+   "product_id": "CZCE.CJ",
+   "name_cn": "红枣",
+   "folder": "CZCE/CJ",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；Range 较高且盘间 Gap 较小，保留独立农产品暴露。"
+  },
+  {
+   "product_id": "CZCE.CY",
+   "name_cn": "棉纱",
+   "folder": "CZCE/CY",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CZCE.FG",
+   "name_cn": "玻璃",
+   "folder": "CZCE/FG",
+   "status": "active",
+   "reason": "与 SA 相关但未达到 0.85；Range 较高、Gap 相对受控，保留建材代表。"
+  },
+  {
+   "product_id": "CZCE.MA",
+   "name_cn": "甲醇",
+   "folder": "CZCE/MA",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 1.7%（中间型，流动性 1 排第 31），一手保证金 3,325 元，建议起点 2014-12。"
+  },
+  {
+   "product_id": "CZCE.OI",
+   "name_cn": "菜油",
+   "folder": "CZCE/OI",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.1%（Flow 型，流动性 1 排第 14），一手保证金 9,195 元，建议起点 2013-05。"
+  },
+  {
+   "product_id": "CZCE.PF",
+   "name_cn": "短纤",
+   "folder": "CZCE/PF",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 2.1%（中间型，流动性 1 排第 34），一手保证金 4,104 元，建议起点 2020-10。此前因与 EG 相关被替代，现放回。"
+  },
+  {
+   "product_id": "CZCE.PK",
+   "name_cn": "花生",
+   "folder": "CZCE/PK",
+   "status": "non active",
+   "reason": "6M Range median 11.104%，同时 Range/Gap ratio 仅 4.92x；在当前筛选中波动空间与效率均处低位，评级为 low。"
+  },
+  {
+   "product_id": "CZCE.PL",
+   "name_cn": "丙烯",
+   "folder": "CZCE/PL",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CZCE.PR",
+   "name_cn": "瓶片",
+   "folder": "CZCE/PR",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CZCE.PX",
+   "name_cn": "对二甲苯",
+   "folder": "CZCE/PX",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.5%（Flow 型，流动性 1 排第 21），一手保证金 4,597 元，建议起点 2023-09。"
+  },
+  {
+   "product_id": "CZCE.RM",
+   "name_cn": "菜籽粕",
+   "folder": "CZCE/RM",
+   "status": "active",
+   "reason": "作为 RM/M 粕类组代表保留；相对 M 的 Range 增幅大于 Gap 增幅，Q6 更高。"
+  },
+  {
+   "product_id": "CZCE.RS",
+   "name_cn": "菜籽",
+   "folder": "CZCE/RS",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "CZCE.SA",
+   "name_cn": "纯碱",
+   "folder": "CZCE/SA",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；Range 位于全池前列，Gap 相对受控。"
+  },
+  {
+   "product_id": "CZCE.SF",
+   "name_cn": "硅铁",
+   "folder": "CZCE/SF",
+   "status": "active",
+   "reason": "与 SM 属同一产业篮子但相关性未达到 0.85；Range 充足，保留铁合金暴露。"
+  },
+  {
+   "product_id": "CZCE.SH",
+   "name_cn": "烧碱",
+   "folder": "CZCE/SH",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 12.0%（频繁平台型，流动性 1 排第 51），一手保证金 5,454 元，建议起点 2023-09。"
+  },
+  {
+   "product_id": "CZCE.SM",
+   "name_cn": "锰硅",
+   "folder": "CZCE/SM",
+   "status": "active",
+   "reason": "与 SF 相关性中等且未达到去重线；保留不同铁合金供需因素。"
+  },
+  {
+   "product_id": "CZCE.SR",
+   "name_cn": "白糖",
+   "folder": "CZCE/SR",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；与其他特色农产品相关性低，保留分散作用。"
+  },
+  {
+   "product_id": "CZCE.TA",
+   "name_cn": "PTA",
+   "folder": "CZCE/TA",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.9%（Flow 型，流动性 1 排第 27），一手保证金 3,134 元，建议起点 2008-10。"
+  },
+  {
+   "product_id": "CZCE.UR",
+   "name_cn": "尿素",
+   "folder": "CZCE/UR",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；Range 尚可，日开盘 Gap 偏高，作为需单独控制闭市风险的品种保留。"
+  },
+  {
+   "product_id": "DCE.A",
+   "name_cn": "豆一",
+   "folder": "DCE/A",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；Gap 较小、Range 中等，保留独立豆类暴露。"
+  },
+  {
+   "product_id": "DCE.B",
+   "name_cn": "豆二",
+   "folder": "DCE/B",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 8.1%（中间型，流动性 1 排第 45），一手保证金 4,054 元，建议起点 2018-02。"
+  },
+  {
+   "product_id": "DCE.BB",
+   "name_cn": "胶合板",
+   "folder": "DCE/BB",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "DCE.BZ",
+   "name_cn": "纯苯",
+   "folder": "DCE/BZ",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "DCE.C",
+   "name_cn": "玉米",
+   "folder": "DCE/C",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 35.6%（频繁平台型，流动性 1 排第 77），一手保证金 1,530 元，建议起点 2005-01。"
+  },
+  {
+   "product_id": "DCE.CS",
+   "name_cn": "玉米淀粉",
+   "folder": "DCE/CS",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；Gap 尾部较小，Range 偏低但具有分散价值。"
+  },
+  {
+   "product_id": "DCE.EB",
+   "name_cn": "苯乙烯",
+   "folder": "DCE/EB",
+   "status": "active",
+   "reason": "PF、PP、L 被其他代表替代后，EB 与保留品种不存在 0.85 冲突；Range 高但 Gap 也高，按事件型品种保留。"
+  },
+  {
+   "product_id": "DCE.EG",
+   "name_cn": "乙二醇",
+   "folder": "DCE/EG",
+   "status": "active",
+   "reason": "作为化工网络的均衡代表保留；替代 PF、L，并覆盖部分 PP 暴露，Q6 高于这些直接冲突品种。"
+  },
+  {
+   "product_id": "DCE.FB",
+   "name_cn": "纤维板",
+   "folder": "DCE/FB",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "DCE.I",
+   "name_cn": "铁矿石",
+   "folder": "DCE/I",
+   "status": "active",
+   "reason": "与成材相关但未达到 0.85；Range/Gap 较均衡，保留炉料风险因子。"
+  },
+  {
+   "product_id": "DCE.J",
+   "name_cn": "焦炭",
+   "folder": "DCE/J",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "DCE.JD",
+   "name_cn": "鸡蛋",
+   "folder": "DCE/JD",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；与其他农业品种相关性低，保留养殖类分散暴露。"
+  },
+  {
+   "product_id": "DCE.JM",
+   "name_cn": "焦煤",
+   "folder": "DCE/JM",
+   "status": "active",
+   "reason": "与 I、RB 的相关性未达到 0.85；Range 较高，保留独立焦煤供需因子。"
+  },
+  {
+   "product_id": "DCE.L",
+   "name_cn": "聚乙烯",
+   "folder": "DCE/L",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.0%（Flow 型，流动性 1 排第 10），一手保证金 4,094 元，建议起点 2008-06。此前因与 EG 相关被替代，现放回。"
+  },
+  {
+   "product_id": "DCE.LG",
+   "name_cn": "原木",
+   "folder": "DCE/LG",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "DCE.LH",
+   "name_cn": "生猪",
+   "folder": "DCE/LH",
+   "status": "active",
+   "reason": "未触发 0.85 相关性去重；Range 较高且盘间 Gap 小，日开盘 Gap 需单独控制。"
+  },
+  {
+   "product_id": "DCE.M",
+   "name_cn": "豆粕",
+   "folder": "DCE/M",
+   "status": "non active",
+   "reason": "与 RM 在 6M、10Y 达到 0.85；RM 的 Range 明显更大且 Q6 更高，使用 RM 替代。"
+  },
+  {
+   "product_id": "DCE.P",
+   "name_cn": "棕油",
+   "folder": "DCE/P",
+   "status": "active",
+   "reason": "作为 P/Y 油脂组代表保留；虽然 Gap 略高，但 Range 增量更大且 Q6 更高。"
+  },
+  {
+   "product_id": "DCE.PG",
+   "name_cn": "液化气",
+   "folder": "DCE/PG",
+   "status": "active",
+   "reason": "作为能源敏感化工代表保留；替代 LU 并覆盖部分 PP 暴露，Range 明显更大，Gap 风险需单独控制。"
+  },
+  {
+   "product_id": "DCE.PP",
+   "name_cn": "聚丙烯",
+   "folder": "DCE/PP",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.0%（Flow 型，流动性 1 排第 7），一手保证金 4,286 元，建议起点 2014-02。此前因与 EG、PG 相关被替代，现放回。"
+  },
+  {
+   "product_id": "DCE.RR",
+   "name_cn": "粳米",
+   "folder": "DCE/RR",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "DCE.V",
+   "name_cn": "PVC",
+   "folder": "DCE/V",
+   "status": "active",
+   "reason": "与聚烯烃同属化工篮子但相关性未达到 0.85；Range 高，Gap 也偏高，作为事件型品种保留。"
+  },
+  {
+   "product_id": "DCE.Y",
+   "name_cn": "豆油",
+   "folder": "DCE/Y",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.7%（Flow 型，流动性 1 排第 25），一手保证金 8,934 元，建议起点 2006-01。此前因与 P 相关被替代，现放回。"
+  },
+  {
+   "product_id": "GFEX.LC",
+   "name_cn": "碳酸锂",
+   "folder": "GFEX/LC",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "GFEX.PD",
+   "name_cn": "钯",
+   "folder": "GFEX/PD",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "GFEX.PS",
+   "name_cn": "多晶硅",
+   "folder": "GFEX/PS",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "GFEX.PT",
+   "name_cn": "铂",
+   "folder": "GFEX/PT",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "GFEX.SI",
+   "name_cn": "工业硅",
+   "folder": "GFEX/SI",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 18.9%（频繁平台型，流动性 1 排第 63），一手保证金 5,130 元，建议起点 2022-12。"
+  },
+  {
+   "product_id": "INE.BC",
+   "name_cn": "国际铜",
+   "folder": "INE/BC",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "INE.EC",
+   "name_cn": "集运指数(欧线)",
+   "folder": "INE/EC",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "INE.LU",
+   "name_cn": "低硫燃油",
+   "folder": "INE/LU",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.3%（Flow 型，流动性 1 排第 20），一手保证金 12,008 元，建议起点 2020-06。此前因与 PG 相关被替代，现放回。"
+  },
+  {
+   "product_id": "INE.NR",
+   "name_cn": "20号胶",
+   "folder": "INE/NR",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 8.0%（中间型，流动性 1 排第 44），一手保证金 18,766 元，建议起点 2020-10。此前因与 RU 相关被替代，现放回。"
+  },
+  {
+   "product_id": "INE.SC",
+   "name_cn": "原油",
+   "folder": "INE/SC",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.AD",
+   "name_cn": "铸造铝合金",
+   "folder": "SHFE/AD",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.AG",
+   "name_cn": "白银",
+   "folder": "SHFE/AG",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.AL",
+   "name_cn": "铝",
+   "folder": "SHFE/AL",
+   "status": "non active",
+   "reason": "6M Range median 11.434%，同时 Range/Gap ratio 仅 3.76x，单位保证金波动和波动效率均偏低，评级为 low。"
+  },
+  {
+   "product_id": "SHFE.AO",
+   "name_cn": "氧化铝",
+   "folder": "SHFE/AO",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 18.5%（频繁平台型，流动性 1 排第 61），一手保证金 5,929 元，建议起点 2023-06。"
+  },
+  {
+   "product_id": "SHFE.AU",
+   "name_cn": "黄金",
+   "folder": "SHFE/AU",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.BR",
+   "name_cn": "丁二烯橡胶",
+   "folder": "SHFE/BR",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 2.4%（中间型，流动性 1 排第 35），一手保证金 11,109 元，建议起点 2023-07。"
+  },
+  {
+   "product_id": "SHFE.BU",
+   "name_cn": "沥青",
+   "folder": "SHFE/BU",
+   "status": "active",
+   "reason": "与能源品种相关但未达到 0.85；Range 尚可、Gap 偏高，按能源事件型品种保留。"
+  },
+  {
+   "product_id": "SHFE.CU",
+   "name_cn": "铜",
+   "folder": "SHFE/CU",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.FU",
+   "name_cn": "燃油",
+   "folder": "SHFE/FU",
+   "status": "active",
+   "reason": "2026-10-31 人工选入：近 6 个月平台占比 0.2%（Flow 型，流动性 1 排第 18），一手保证金 9,627 元，建议起点 2018-07。"
+  },
+  {
+   "product_id": "SHFE.HC",
+   "name_cn": "热卷",
+   "folder": "SHFE/HC",
+   "status": "non active",
+   "reason": "与 RB 在全部六个窗口均高度相关；RB 同时具有更大的 6M Range 和更小的 6M Gap mean，使用 RB 替代。"
+  },
+  {
+   "product_id": "SHFE.NI",
+   "name_cn": "镍",
+   "folder": "SHFE/NI",
+   "status": "active",
+   "reason": "与 SS 相关但未达到 0.85；保留有色和不锈钢交叉暴露，1min 活动效率需单独检查。"
+  },
+  {
+   "product_id": "SHFE.OP",
+   "name_cn": "胶版印刷纸",
+   "folder": "SHFE/OP",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.PB",
+   "name_cn": "铅",
+   "folder": "SHFE/PB",
+   "status": "non active",
+   "reason": "6M Range median 仅 8.733%、Range mean 9.520%，单位保证金日内波动不足 10%，评级为 low。"
+  },
+  {
+   "product_id": "SHFE.RB",
+   "name_cn": "螺钢",
+   "folder": "SHFE/RB",
+   "status": "non active",
+   "reason": "6M Range median 仅 8.197%、Range mean 9.030%；虽然 Range/Gap ratio 较高，但主要来自 Gap 很小，绝对日内机会仍过低，评级为 low。"
+  },
+  {
+   "product_id": "SHFE.RU",
+   "name_cn": "天胶",
+   "folder": "SHFE/RU",
+   "status": "active",
+   "reason": "作为 RU/NR 橡胶组代表保留；Gap 更小、Q6 更高，替代 NR。"
+  },
+  {
+   "product_id": "SHFE.SN",
+   "name_cn": "锡",
+   "folder": "SHFE/SN",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.SP",
+   "name_cn": "纸浆",
+   "folder": "SHFE/SP",
+   "status": "active",
+   "reason": "没有稳定的高相关替代；Range/Gap 组合较好，保留为独立风险因子。"
+  },
+  {
+   "product_id": "SHFE.SS",
+   "name_cn": "不锈钢",
+   "folder": "SHFE/SS",
+   "status": "active",
+   "reason": "与 NI 相关但未达到 0.85；Gap 相对干净，保留不锈钢产业暴露。"
+  },
+  {
+   "product_id": "SHFE.WR",
+   "name_cn": "线材",
+   "folder": "SHFE/WR",
+   "status": "non active",
+   "reason": "2026-10-31 加入 Saltpan，尚未做研究筛选。"
+  },
+  {
+   "product_id": "SHFE.ZN",
+   "name_cn": "锌",
+   "folder": "SHFE/ZN",
+   "status": "non active",
+   "reason": "6M Range median 10.182%，接近最低区间；Range/Gap ratio 仅 3.11x，波动空间和效率同时偏低，评级为 low。"
+  }
+ ],
+ "excluded": [
+  {
+   "product_id": "CFFEX.IO",
+   "name_cn": "沪深300股指期权",
+   "reason": "期权，暂不研究"
+  },
+  {
+   "product_id": "CZCE.ER",
+   "name_cn": "早籼稻",
+   "reason": "已退市"
+  },
+  {
+   "product_id": "CZCE.GN",
+   "name_cn": "待确认",
+   "reason": "品种待确认"
+  },
+  {
+   "product_id": "CZCE.JR",
+   "name_cn": "粳稻",
+   "reason": "2022-12-30 以后再无成交"
+  },
+  {
+   "product_id": "CZCE.LR",
+   "name_cn": "晚籼稻",
+   "reason": "已退市"
+  },
+  {
+   "product_id": "CZCE.ME",
+   "name_cn": "甲醇",
+   "reason": "已退市"
+  },
+  {
+   "product_id": "CZCE.PM",
+   "name_cn": "普麦",
+   "reason": "2022-07-11 以后再无成交"
+  },
+  {
+   "product_id": "CZCE.RI",
+   "name_cn": "早籼稻",
+   "reason": "2022-06-30 以后再无成交"
+  },
+  {
+   "product_id": "CZCE.RO",
+   "name_cn": "菜油",
+   "reason": "已退市"
+  },
+  {
+   "product_id": "CZCE.TC",
+   "name_cn": "动力煤",
+   "reason": "已退市"
+  },
+  {
+   "product_id": "CZCE.WH",
+   "name_cn": "强麦",
+   "reason": "2025-08-15 以后再无成交"
+  },
+  {
+   "product_id": "CZCE.WS",
+   "name_cn": "强麦",
+   "reason": "已退市"
+  },
+  {
+   "product_id": "CZCE.WT",
+   "name_cn": "硬麦",
+   "reason": "已退市"
+  },
+  {
+   "product_id": "CZCE.ZC",
+   "name_cn": "动力煤",
+   "reason": "2022-12-30 以后再无成交"
+  },
+  {
+   "product_id": "DCE.L_F",
+   "name_cn": "聚乙烯月均价",
+   "reason": "月均价合约，不是常规期货合约"
+  },
+  {
+   "product_id": "DCE.PP_F",
+   "name_cn": "聚丙烯月均价",
+   "reason": "月均价合约，不是常规期货合约"
+  },
+  {
+   "product_id": "DCE.V_F",
+   "name_cn": "PVC月均价",
+   "reason": "月均价合约，不是常规期货合约"
+  },
+  {
+   "product_id": "INE.SCTAS",
+   "name_cn": "原油TAS",
+   "reason": "特殊序列，没有常规合约 1min"
+  }
+ ]
+}

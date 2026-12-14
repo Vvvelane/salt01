@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saltpan"
+version = "0.2.0"
+description = "salt-data 全部在市期货的数据审查与品种标签（品种池、规格、平台分类、活跃度与流动性）"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "saltcore",
+  "duckdb",
+  "matplotlib",
+  "numpy",
+  "pandas>=2.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

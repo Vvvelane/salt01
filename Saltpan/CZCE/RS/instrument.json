@@ -1,0 +1,63 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "CZCE.RS",
+ "exchange": "CZCE",
+ "code": "RS",
+ "name_cn": "菜籽",
+ "history": {
+  "first_trading_day": "2012-12-28",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2012-12-28",
+  "suggested_start": null,
+  "start_note": "从未同时达到完整度与成交量门槛，暂不建议测试。"
+ },
+ "contract": {
+  "multiplier": 10.0,
+  "trading_unit": 10.0,
+  "measure_unit": "吨",
+  "quote_unit": "人民币元/吨",
+  "tick_size": 1.0,
+  "tick_value_yuan": 10.0,
+  "minimum_tick_description": "1人民币元/吨",
+  "delivery_method": "实物交割"
+ },
+ "margin": {
+  "contract": "RS2701",
+  "as_of": "2026-09-30",
+  "price": 5414.0,
+  "speculative_rate": 0.09,
+  "one_lot_margin_yuan": 4872.6,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "RS2701",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 2.0,
+  "fee_rate": null,
+  "close_today_rate": 0.0,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20121228_20261113",
+  "effective_from": "2012-12-28",
+  "effective_to": "2026-11-13",
+  "values": [
+   {
+    "session_id": "day_am",
+    "start_time": "09:00",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:30",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "上午9:00-11:30，下午13:30-15:00，以及交易所规定的其他时间"
+  ]
+ }
+}

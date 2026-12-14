@@ -1,0 +1,70 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "DCE.L",
+ "exchange": "DCE",
+ "code": "L",
+ "name_cn": "聚乙烯",
+ "history": {
+  "first_trading_day": "2007-07-31",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2007-07-31",
+  "suggested_start": "2008-04-22",
+  "start_note": "2007-07-31 开始有成交，日成交量到 2008-03-21 才达标（90 日中位数 ≥ 10,000 手）；两条到 2008-04-22 才同时满足。起点以后有 1 段不达标，合计 7 个交易日，最长 2008-10-08～2008-10-16（7 天，其中完全缺失 0 天）。截止日前最近一个窗口达标（缺失率 0.0%，日成交量中位数 527,322 手）。"
+ },
+ "contract": {
+  "multiplier": 5.0,
+  "trading_unit": 5.0,
+  "measure_unit": "吨",
+  "quote_unit": "人民币元/吨",
+  "tick_size": 1.0,
+  "tick_value_yuan": 5.0,
+  "minimum_tick_description": "1人民币元/吨",
+  "delivery_method": "实物交割"
+ },
+ "margin": {
+  "contract": "L2701",
+  "as_of": "2026-09-30",
+  "price": 8189.0,
+  "speculative_rate": 0.1,
+  "one_lot_margin_yuan": 4094.5,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "L2701",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 1.0,
+  "fee_rate": null,
+  "close_today_rate": 1.0,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20070731_20270914",
+  "effective_from": "2007-07-31",
+  "effective_to": "2027-09-14",
+  "values": [
+   {
+    "session_id": "night",
+    "start_time": "21:00",
+    "end_time": "23:00",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_am",
+    "start_time": "09:00",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:30",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "上午9:00-11:30,下午13:30-15:00,下午21:00-23:00(夜盘)",
+   "日盘交易：每周一至周五9:00～11:30,13:30～15:00；夜盘交易：前一自然日21:00至前一自然日23:00（周一夜盘交易时段为上周五的21:00至上周五的23:00）"
+  ]
+ }
+}

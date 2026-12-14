@@ -1,0 +1,63 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "CZCE.SF",
+ "exchange": "CZCE",
+ "code": "SF",
+ "name_cn": "硅铁",
+ "history": {
+  "first_trading_day": "2014-08-08",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2014-08-08",
+  "suggested_start": "2017-03-02",
+  "start_note": "2014-08-08 开始有成交，日成交量到 2017-01-20 才达标（90 日中位数 ≥ 10,000 手）；两条到 2017-03-02 才同时满足。截止日前最近一个窗口达标（缺失率 0.0%，日成交量中位数 226,018 手）。"
+ },
+ "contract": {
+  "multiplier": 5.0,
+  "trading_unit": 5.0,
+  "measure_unit": "吨",
+  "quote_unit": "人民币元/吨",
+  "tick_size": 2.0,
+  "tick_value_yuan": 10.0,
+  "minimum_tick_description": "2人民币元/吨",
+  "delivery_method": "实物交割"
+ },
+ "margin": {
+  "contract": "SF2611",
+  "as_of": "2026-09-30",
+  "price": 5982.0,
+  "speculative_rate": 0.09,
+  "one_lot_margin_yuan": 2691.9,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "SF2611",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 2.0,
+  "fee_rate": null,
+  "close_today_rate": 0.0,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20140808_20270514",
+  "effective_from": "2014-08-08",
+  "effective_to": "2027-05-14",
+  "values": [
+   {
+    "session_id": "day_am",
+    "start_time": "09:00",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:30",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "上午9:00-11:30,下午13:30-15:00,以及交易所规定的其他时间"
+  ]
+ }
+}

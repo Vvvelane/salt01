@@ -1,0 +1,70 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "SHFE.AU",
+ "exchange": "SHFE",
+ "code": "AU",
+ "name_cn": "黄金",
+ "history": {
+  "first_trading_day": "2008-01-09",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2008-01-10",
+  "suggested_start": "2008-01-10",
+  "start_note": "从开始有成交起就可用。截止日前最近一个窗口达标（缺失率 0.0%，日成交量中位数 236,984 手）。"
+ },
+ "contract": {
+  "multiplier": 1000.0,
+  "trading_unit": 1000.0,
+  "measure_unit": "克",
+  "quote_unit": "人民币元/克",
+  "tick_size": 0.02,
+  "tick_value_yuan": 20.0,
+  "minimum_tick_description": "0.02人民币元/克",
+  "delivery_method": "实物交割"
+ },
+ "margin": {
+  "contract": "AU2612",
+  "as_of": "2026-09-30",
+  "price": 905.04,
+  "speculative_rate": 0.18,
+  "one_lot_margin_yuan": 162907.2,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "AU2612",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 20.0,
+  "fee_rate": 0.0,
+  "close_today_rate": null,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20080109_20271015",
+  "effective_from": "2008-01-09",
+  "effective_to": "2027-10-15",
+  "values": [
+   {
+    "session_id": "night",
+    "start_time": "21:00",
+    "end_time": "02:30",
+    "end_day_offset": 1
+   },
+   {
+    "session_id": "day_am",
+    "start_time": "09:00",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:30",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "上午9:00-11:30,下午13:30-15:00,下午21:00-次日2:30(夜盘)",
+   "日盘交易：9:00－11:30 ，1:30－3:00；夜盘交易：每周一至周五的21:00至次日2:30，法定节假日（不包含双休日）前第一个工作日的连续交易不再交易。"
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "schema_version": "saltpan-instrument-v2",
+ "product_id": "INE.SC",
+ "exchange": "INE",
+ "code": "SC",
+ "name_cn": "原油",
+ "history": {
+  "first_trading_day": "2018-03-26",
+  "last_trading_day": "2026-09-30",
+  "cutoff": "2026-09-30",
+  "first_minute_day": "2018-03-26",
+  "suggested_start": "2018-03-26",
+  "start_note": "从开始有成交起就可用。截止日前最近一个窗口达标（缺失率 0.0%，日成交量中位数 114,083 手）。"
+ },
+ "contract": {
+  "multiplier": 1000.0,
+  "trading_unit": 1000.0,
+  "measure_unit": "桶",
+  "quote_unit": "人民币元/桶",
+  "tick_size": 0.1,
+  "tick_value_yuan": 100.0,
+  "minimum_tick_description": "0.1人民币元/桶",
+  "delivery_method": "实物交割"
+ },
+ "margin": {
+  "contract": "SC2611",
+  "as_of": "2026-09-30",
+  "price": 696.1,
+  "speculative_rate": 0.22,
+  "one_lot_margin_yuan": 153142.0,
+  "note": "交易所投机保证金率 × 结算价（缺失时用收盘价）× 乘数，不含期货公司加收；保证金是资金占用，不是最大亏损"
+ },
+ "fees": {
+  "contract": "SC2611",
+  "as_of": "2026-09-30",
+  "fee_per_lot": 20.0,
+  "fee_rate": 0.0,
+  "close_today_rate": null,
+  "note": "交易所每日结算参数的原始值，单位以各交易所口径为准；不含期货公司佣金"
+ },
+ "sessions": {
+  "rule_id": "rule_20180326_20290831",
+  "effective_from": "2018-03-26",
+  "effective_to": "2029-08-31",
+  "values": [
+   {
+    "session_id": "night",
+    "start_time": "21:00",
+    "end_time": "02:30",
+    "end_day_offset": 1
+   },
+   {
+    "session_id": "day_am",
+    "start_time": "09:00",
+    "end_time": "10:15",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_am_2",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "end_day_offset": 0
+   },
+   {
+    "session_id": "day_pm",
+    "start_time": "13:30",
+    "end_time": "15:00",
+    "end_day_offset": 0
+   }
+  ],
+  "source_descriptions": [
+   "日盘交易：09:00-10:15、10:30-11:30和13:30-15:00；夜盘交易：21:00-次日02:30",
+   "每周一至周五,9:00-10:15、10:30-11:30和13:30-15:00,下午21:00-次日02:30(夜盘)"
+  ]
+ }
+}
