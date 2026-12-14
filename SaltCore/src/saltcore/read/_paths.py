@@ -7,7 +7,9 @@ from pathlib import Path
 
 from ._root import derived_root
 
-FREQUENCIES = ("1min", "daily")
+FREQUENCIES = ("1min", "daily")  # 磁盘上实际存在的频率
+# 由 1min 在读取时聚合出的分钟频率：名称 → 分钟数
+RESAMPLED = {"5min": 5, "10min": 10, "15min": 15, "30min": 30, "60min": 60}
 KINDS = {"main": "主要连续合约数据", "all": "全部合约数据"}
 _CONTRACT = re.compile(r"^([A-Z]+)(\d{3,4}[A-Z]?)$")
 

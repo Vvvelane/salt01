@@ -12,5 +12,9 @@ dependencies = [
   "pandas>=2.2",
 ]
 
+[project.optional-dependencies]
+# saltcore.stats 的画图函数才需要；describe / describe_table 不依赖它
+plot = ["matplotlib>=3.8"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
