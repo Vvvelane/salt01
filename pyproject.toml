@@ -3,12 +3,14 @@ name = "salt01-workspace"
 version = "0.1.0"
 description = "SALT shared data core and local research terminal"
 requires-python = ">=3.12,<3.13"
-dependencies = ["recipe", "saltlab-factorlab"]
+dependencies = ["recipe", "saltlab-factorlab", "saltpan", "salt03", "salt04"]
 
 [dependency-groups]
 dev = [
   "ipykernel>=7.3.0",
   "matplotlib>=3.11.2",
+  "nbformat>=5.11.1",
+  "plotly>=6,<7",
   "ruff>=0.8",
 ]
 
@@ -17,9 +19,12 @@ package = false
 default-groups = ["dev"]
 
 [tool.uv.workspace]
-members = ["SaltCore", "Recipe", "SALTlab/Factorlab"]
+members = ["SaltCore", "Recipe", "SALTlab/Factorlab", "SALTlab/SALT03", "SALTlab/SALT04", "Saltpan"]
 
 [tool.uv.sources]
 saltcore = { workspace = true }
 recipe = { workspace = true }
 saltlab-factorlab = { workspace = true }
+saltpan = { workspace = true }
+salt03 = { workspace = true }
+salt04 = { workspace = true }

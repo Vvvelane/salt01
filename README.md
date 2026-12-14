@@ -54,44 +54,7 @@ order: an explicit argument, the `SALT_DATA_ROOT` environment variable, then `~/
 Recipe only reads `salt-data` and never modifies it.
 
 The live demo serves pre-exported, read-only snapshots of completed results. File-level SHA-256
-verification and arbitrary market-data queries require local data, so they are available only when
-Recipe runs locally.
-
-## Run locally
-
-```bash
-uv sync
-cd Recipe && npm run build && cd ..
-uv run python -m recipe
-```
-
-Open <http://127.0.0.1:8765>. Launcher options such as `--status`, `--stop` and `--restart` are
-described in [Recipe/README.md](Recipe/README.md).
-
-## Research entry points
-
-```python
-from saltcore import read_bars
-
-bars = read_bars(product="SHFE.AU", start="2026-08-03", end="2026-08-05")
-```
-
-```bash
-uv run factorlab list
-uv run factorlab run FTR001 --products SHFE.RB
-uv run factorlab run-all
-```
-
-## Update the live demo
-
-```bash
-uv run python Recipe/scripts/export_static.py
-git add Recipe/frontend/public/data
-git commit -m "Update demo snapshot"
-git push
-```
-
-Cloudflare rebuilds the site automatically after each push to `main`; the URL stays the same.
+verification and arbitrary market-data queries require local data, so they are available only when Recipe runs locally.
 
 ---
 
@@ -145,41 +108,4 @@ SHFE.RU、DCE.M、DCE.P、DCE.JM、CZCE.CF、CZCE.SR。
 本仓库不包含行情数据。SaltCore 按以下顺序寻找 `salt-data`：显式传入的参数、环境变量
 `SALT_DATA_ROOT`、默认路径 `~/Developer/salt-data`。Recipe 只读取 `salt-data`，从不修改。
 
-在线演示使用预先导出的只读结果快照。逐文件 SHA-256 核验和任意行情查询需要本地数据，因此只在本地运行
-Recipe 时可用。
-
-### 本地运行
-
-```bash
-uv sync
-cd Recipe && npm run build && cd ..
-uv run python -m recipe
-```
-
-打开 <http://127.0.0.1:8765>。启动器的 `--status`、`--stop`、`--restart` 等选项见
-[Recipe/README.md](Recipe/README.md)。
-
-### 研究入口
-
-```python
-from saltcore import read_bars
-
-bars = read_bars(product="SHFE.AU", start="2026-08-03", end="2026-08-05")
-```
-
-```bash
-uv run factorlab list
-uv run factorlab run FTR001 --products SHFE.RB
-uv run factorlab run-all
-```
-
-### 更新在线演示
-
-```bash
-uv run python Recipe/scripts/export_static.py
-git add Recipe/frontend/public/data
-git commit -m "Update demo snapshot"
-git push
-```
-
-每次推送到 `main` 后，Cloudflare 会自动重新构建网站，网址保持不变。
+在线演示使用预先导出的只读结果快照。逐文件 SHA-256 核验和任意行情查询需要本地数据，因此只在本地运行 Recipe 时可用。

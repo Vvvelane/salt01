@@ -23,3 +23,25 @@ NaCl/知识库笔记/
 
 SALTlab/Factorlab/*/runs/*/
 SALTlab/.factorlab_pre_restructure_20260912/
+SALTlab/.salt04_pre_restructure_20261127/
+SALTlab/实战模拟（待整理）/
+
+# 研究结果、私有数据和版权材料不进公开仓库（2026-12-14）
+/SALTlab/SALT03/eda/
+/SALTlab/SALT03/问题/
+/SALTlab/SALT03/CZCE/
+/SALTlab/SALT03/DCE/
+/SALTlab/SALT03/GFEX/
+/SALTlab/SALT03/INE/
+/SALTlab/SALT03/SHFE/
+/SALTlab/SALT04/output/
+/SALTlab/SALT04/策略/
+/SALTlab/SALT04/CFFEX/
+/SALTlab/SALT04/CZCE/
+/SALTlab/SALT04/DCE/
+/SALTlab/SALT04/SHFE/
+/SALTlab/SALT04/trading_costs.json
+/SALTlab/SALT05/docs/*.pdf
+/Saltpan/测试*/
+/Saltpan/*/*/eda.ipynb
+.obsidian/
